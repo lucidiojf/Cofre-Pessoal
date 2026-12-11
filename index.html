@@ -31,14 +31,24 @@
     header {
       background: var(--verde-topo);
       color: white;
-      height: 50px;
+      min-height: 50px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
+      padding: 6px 10px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.12);
       z-index: 10;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: auto;
+      flex: 1;
     }
 
     .logo {
@@ -54,11 +64,13 @@
       position: relative;
       flex: 1;
       max-width: 280px;
+      display: flex;
+      align-items: center;
     }
 
     .search-box input {
       width: 100%;
-      padding: 6px 12px 6px 28px;
+      padding: 6px 28px 6px 28px;
       border-radius: 16px;
       border: none;
       outline: none;
@@ -71,15 +83,30 @@
       content: "🔍";
       position: absolute;
       left: 9px;
-      top: 5px;
       font-size: 12px;
       opacity: 0.65;
+      pointer-events: none;
     }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 7px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      display: none;
+    }
+    .btn-clear-search.visible { display: block; }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
 
     .btn-header {
@@ -98,7 +125,7 @@
     .main-container {
       display: flex;
       flex: 1;
-      height: calc(100vh - 50px);
+      min-height: 0;
       background: #fff;
     }
 
@@ -351,7 +378,6 @@
       color: #166534;
     }
 
-    /* BLOCO LIMPO ESTILO DIÁRIOTELEGRAM */
     .diario-box {
       margin: 10px 12px 4px;
       padding: 10px;
@@ -623,25 +649,70 @@
     }
 
     @media (max-width: 768px) {
-      .main-container { flex-direction: column; }
-      aside { width: 100%; height: 26vh; border-right: none; border-bottom: 2px solid #cbd5e1; }
-      main { height: 74vh; }
-      .logo span { display: none; }
+      header {
+        padding: 7px 10px;
+        gap: 7px;
+      }
+      .top-bar-row {
+        width: 100%;
+        flex: none;
+      }
+      .logo {
+        font-size: 16px;
+      }
+      .btn-header {
+        padding: 5px 7px;
+        font-size: 11px;
+      }
+      .search-box {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+      }
+      .search-box input {
+        padding: 8px 32px 8px 32px;
+        font-size: 14px;
+        border-radius: 10px;
+      }
+      .search-box::before {
+        left: 10px;
+        font-size: 13px;
+      }
+      .btn-clear-search {
+        right: 9px;
+        font-size: 14px;
+      }
+      .main-container {
+        flex-direction: column;
+      }
+      aside {
+        width: 100%;
+        height: 25vh;
+        border-right: none;
+        border-bottom: 2px solid #cbd5e1;
+      }
+      main {
+        height: 75vh;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">📒 Cofre Pessoal</div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar na legenda ou nota..." oninput="renderSidebar()">
+    <div class="top-bar-row">
+      <div class="logo">📒 Cofre Pessoal</div>
+      <div class="header-actions">
+        <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
+        <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
+        <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
+        <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
+      </div>
     </div>
-    <div class="header-actions">
-      <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
-      <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
-      <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
-      <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar exame, remédio, legenda..." oninput="aoDigitarBusca()">
+      <button type="button" id="btnClearSearch" class="btn-clear-search" title="Limpar busca" onclick="limparBusca()">✕</button>
     </div>
   </header>
 
@@ -688,7 +759,6 @@
         <span class="tg-status-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Configurar</span>
       </div>
 
-      <!-- BLOCO LIMPO ESTILO DIÁRIO -->
       <div class="diario-box">
         <textarea id="diarioLinksInput" class="diario-links-area" placeholder="Cole 1 ou vários links diretos de fotos ou PDFs (um por linha, https://...)"></textarea>
         <div class="diario-legenda-row">
@@ -697,13 +767,11 @@
         </div>
       </div>
 
-      <!-- FEED DE REGISTROS COM MINIATURA E LEGENDA -->
       <div class="feed-section">
         <div class="feed-counter" id="feedCounter">Exibindo 0 de 0 registro(s)</div>
         <div class="feed-list" id="attachmentsList"></div>
       </div>
 
-      <!-- TÍTULO E TEXTO PAUTADO -->
       <input type="text" id="notaTitulo" class="note-title-input" placeholder="Título da nota (ex: Exames 11/12/2026)...">
       <textarea id="notaConteudo" class="lined-textarea" placeholder="Anotações da nota..."></textarea>
     </main>
@@ -784,6 +852,20 @@
       novaNota();
     };
 
+    function aoDigitarBusca() {
+      const val = document.getElementById("searchInput").value;
+      document.getElementById("btnClearSearch").classList.toggle("visible", val.length > 0);
+      renderSidebar();
+    }
+
+    function limparBusca() {
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      document.getElementById("btnClearSearch").classList.remove("visible");
+      inp.focus();
+      renderSidebar();
+    }
+
     function getTgConfig() {
       try {
         const saved = JSON.parse(localStorage.getItem(TG_CFG_KEY));
@@ -849,7 +931,6 @@
       }
     }
 
-    /* PUXAR MENSAGENS E LINKS DO PRÓPRIO BOT PARA DENTRO DO MINI APP */
     async function puxarMensagensDoBot() {
       const cfg = getTgConfig();
       if (!cfg.token) return abrirConfigTelegram();
