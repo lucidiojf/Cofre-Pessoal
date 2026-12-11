@@ -331,6 +331,18 @@
       font-size: 12px;
     }
 
+    .btn-catbox {
+      background: #334155;
+      color: #ffffff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-catbox:hover { background: #1e293b; }
+
     .btn-delete-note {
       background: #fff;
       color: #c0392b;
@@ -775,6 +787,7 @@
           <button class="btn-save" id="btnRestore" onclick="restaurarNota()" style="display:none; background:#2563eb;">♻️ Restaurar</button>
         </div>
         <div class="toolbar-group">
+          <button type="button" class="btn-catbox" onclick="abrirCatbox()" title="Abrir Catbox para gerar link">📤 Catbox</button>
           <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
           <button class="btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo</button>
         </div>
@@ -888,6 +901,10 @@
       atualizarStatusPillTelegram();
       novaNota();
     };
+
+    function abrirCatbox() {
+      window.open("https://catbox.moe/#", "_blank", "noopener,noreferrer");
+    }
 
     function aoDigitarBusca() {
       const val = document.getElementById("searchInput").value;
@@ -1533,7 +1550,6 @@
           }
           return;
         } catch (e) {
-          // Cai para fallback abaixo
         }
       }
 
