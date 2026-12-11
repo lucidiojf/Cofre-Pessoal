@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SomNote Pessoal - Cofre Pessoal</title>
+  <title>SomNote + Diário — Cofre Pessoal</title>
   <style>
     :root {
       --verde-topo: #4caf78;
       --verde-btn: #95c93d;
       --vermelho-btn: #e05a47;
-      --azul-btn: #3498db;
+      --azul-btn: #2563eb;
       --telegram-btn: #24A1DE;
       --cinza-sidebar: #f2f3f5;
-      --cinza-borda: #dcdcdc;
-      --azul-ativo: #d9edf7;
+      --cinza-borda: #d4d8dd;
+      --azul-ativo: #dbeafe;
       --texto-principal: #111111;
     }
 
@@ -28,24 +28,23 @@
       overflow: hidden;
     }
 
-    /* TOPO ESTILO SOMNOTE */
+    /* TOPO */
     header {
       background: var(--verde-topo);
       color: white;
-      height: 54px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 12px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.12);
       z-index: 10;
       gap: 8px;
     }
 
     .logo {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.5px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -55,16 +54,16 @@
     .search-box {
       position: relative;
       flex: 1;
-      max-width: 340px;
+      max-width: 300px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 7px 14px 7px 32px;
-      border-radius: 20px;
+      padding: 6px 12px 6px 30px;
+      border-radius: 18px;
       border: none;
       outline: none;
-      font-size: 14px;
+      font-size: 13px;
       background: #ffffff;
       color: #000;
     }
@@ -72,23 +71,23 @@
     .search-box::before {
       content: "🔍";
       position: absolute;
-      left: 10px;
-      top: 6px;
-      font-size: 13px;
-      opacity: 0.6;
+      left: 9px;
+      top: 5px;
+      font-size: 12px;
+      opacity: 0.65;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .btn-header {
       background: rgba(255,255,255,0.22);
       border: none;
       color: white;
-      padding: 6px 9px;
+      padding: 6px 8px;
       border-radius: 5px;
       cursor: pointer;
       font-size: 12px;
@@ -97,17 +96,17 @@
     }
     .btn-header:hover { background: rgba(255,255,255,0.35); }
 
-    /* CONTAINER PRINCIPAL */
+    /* LAYOUT PRINCIPAL */
     .main-container {
       display: flex;
       flex: 1;
-      height: calc(100vh - 54px);
+      height: calc(100vh - 52px);
       background: #fff;
     }
 
-    /* SIDEBAR ESQUERDA */
+    /* SIDEBAR */
     aside {
-      width: 290px;
+      width: 265px;
       background: var(--cinza-sidebar);
       border-right: 1px solid var(--cinza-borda);
       display: flex;
@@ -116,33 +115,29 @@
     }
 
     .new-note-bar {
-      padding: 10px;
+      padding: 8px;
       border-bottom: 1px solid var(--cinza-borda);
       background: #e9ebee;
     }
 
     .btn-new-note {
       width: 100%;
-      padding: 9px;
+      padding: 8px;
       background: #ffffff;
-      border: 1px solid #cccccc;
+      border: 1px solid #c5cad1;
       border-radius: 4px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      color: #222;
+      color: #111;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
     .btn-new-note:hover { background: #f8f9fa; border-color: var(--verde-topo); }
 
     .list-header {
-      padding: 8px 14px;
+      padding: 7px 12px;
       font-size: 11px;
       font-weight: 700;
-      color: #555;
+      color: #475569;
       text-transform: uppercase;
       border-bottom: 1px solid var(--cinza-borda);
       display: flex;
@@ -154,27 +149,22 @@
       overflow-y: auto;
     }
 
-    .folder-item {
-      border-bottom: 1px solid #e2e4e7;
-    }
+    .folder-item { border-bottom: 1px solid #e2e4e7; }
 
     .folder-row {
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
       background: #f7f8fa;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       color: #1e293b;
     }
     .folder-row:hover { background: #eceff3; }
 
     .folder-name {
-      display: flex;
-      align-items: center;
-      gap: 7px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -184,23 +174,21 @@
       background: #dce0e6;
       color: #333;
       font-size: 11px;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 10px;
       font-weight: 700;
     }
 
-    .notes-sublist {
-      background: #ffffff;
-    }
+    .notes-sublist { background: #ffffff; }
 
     .note-row {
-      padding: 9px 14px 9px 24px;
-      border-top: 1px solid #f0f0f0;
+      padding: 8px 12px 8px 20px;
+      border-top: 1px solid #f1f5f9;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
     }
     .note-row:hover { background: #f4f9fc; }
     .note-row.active { background: var(--azul-ativo); font-weight: 700; }
@@ -209,54 +197,49 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 185px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      max-width: 175px;
     }
 
     .note-row-date {
       font-size: 11px;
-      color: #777;
+      color: #64748b;
       flex-shrink: 0;
     }
 
-    /* LIXEIRA NO RODAPÉ DA SIDEBAR */
     .recycle-bar {
-      padding: 10px 14px;
+      padding: 9px 12px;
       background: #e4e6e9;
       border-top: 1px solid var(--cinza-borda);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
     .recycle-bar.active { background: #fadbd8; }
 
     .btn-empty-trash {
-      background: #888;
+      background: #78828c;
       color: white;
       border: none;
-      padding: 3px 10px;
-      border-radius: 10px;
+      padding: 2px 8px;
+      border-radius: 9px;
       font-size: 11px;
       cursor: pointer;
     }
-    .btn-empty-trash:hover { background: var(--vermelho-btn); }
 
-    /* ÁREA DO EDITOR À DIREITA */
+    /* ÁREA PRINCIPAL */
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
       background: #ffffff;
-      overflow: hidden;
+      overflow-y: auto;
     }
 
     .editor-toolbar {
-      padding: 9px 14px;
+      padding: 8px 12px;
       background: #f8f9fa;
       border-bottom: 1px solid var(--cinza-borda);
       display: flex;
@@ -266,7 +249,7 @@
       gap: 6px;
     }
 
-    .toolbar-left, .toolbar-right {
+    .toolbar-group {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -283,7 +266,6 @@
       cursor: pointer;
       font-size: 12px;
     }
-    .btn-save:hover { background: #82b332; }
 
     .btn-tg {
       background: var(--telegram-btn);
@@ -295,7 +277,6 @@
       cursor: pointer;
       font-size: 12px;
     }
-    .btn-tg:hover { background: #1c88bd; }
 
     .btn-cancel {
       background: var(--vermelho-btn);
@@ -308,22 +289,11 @@
       font-size: 12px;
     }
 
-    .btn-link-att {
-      background: var(--azul-btn);
-      color: white;
-      border: none;
-      padding: 6px 11px;
-      border-radius: 4px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
     .btn-attach {
-      background: #5c6bc0;
+      background: #4f46e5;
       color: white;
       border: none;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 4px;
       font-weight: 700;
       cursor: pointer;
@@ -334,56 +304,32 @@
       background: #fff;
       color: #c0392b;
       border: 1px solid #c0392b;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 4px;
       font-weight: 600;
       cursor: pointer;
       font-size: 12px;
     }
 
-    /* BARRA INSERIR LINK RÁPIDO */
-    .link-input-bar {
-      display: none;
-      padding: 10px 14px;
-      background: #eef6fc;
-      border-bottom: 1px solid #b8daff;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .link-input-bar input {
-      padding: 6px 10px;
-      border: 1px solid #b0c4de;
-      border-radius: 4px;
-      font-size: 12px;
-      outline: none;
-    }
-
-    .link-url-field { flex: 2; min-width: 190px; }
-    .link-name-field { flex: 1; min-width: 130px; }
-    .link-leg-field { flex: 1.5; min-width: 160px; }
-
-    /* METADADOS DA NOTA */
     .meta-bar {
-      padding: 7px 14px;
-      border-bottom: 1px solid #eeeeee;
+      padding: 6px 12px;
+      border-bottom: 1px solid #eceff1;
       font-size: 12px;
-      color: #555;
+      color: #475569;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      background: #fcfcfc;
+      background: #fcfcfd;
     }
 
     .folder-select {
       padding: 3px 7px;
-      border: 1px solid #ccc;
+      border: 1px solid #cbd5e1;
       border-radius: 4px;
       font-weight: 700;
       font-size: 12px;
-      color: #1e293b;
+      color: #0f172a;
       background: #fff;
     }
 
@@ -401,154 +347,194 @@
       color: #166534;
     }
 
-    /* BARRA DE ANEXOS COM MINIATURAS E LEGENDAS */
-    .attachments-panel {
-      padding: 8px 14px;
-      background: #fafafa;
-      border-bottom: 1px solid var(--cinza-borda);
-      max-height: 155px;
-      overflow-y: auto;
+    /* BLOCO ESTILO DIÁRIOTELEGRAM (ENTRADA RÁPIDA DE LINKS + LEGENDA) */
+    .diario-box {
+      margin: 10px 12px 4px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
-    .attachments-header {
+    .diario-links-area {
+      width: 100%;
+      min-height: 54px;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      resize: vertical;
+      background: #fff;
+      outline: none;
+    }
+    .diario-links-area:focus { border-color: var(--azul-btn); }
+
+    .diario-legenda-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .diario-legenda-input {
+      flex: 1;
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #fff;
+      outline: none;
+    }
+    .diario-legenda-input:focus { border-color: var(--azul-btn); }
+
+    .btn-salvar-item {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-salvar-item:hover { background: #e2e8f0; }
+
+    /* LISTA DE ITENS / ANEXOS COM MINIATURA E LEGENDA VISÍVEL */
+    .feed-section {
+      padding: 6px 12px 10px;
+    }
+
+    .feed-counter {
       font-size: 12px;
       font-weight: 700;
-      color: #444;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: #334155;
+      margin-bottom: 8px;
     }
 
-    .attachments-list {
+    .feed-list {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .attachment-card {
+    .feed-card {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 6px 9px;
-      border-radius: 7px;
-      font-size: 12px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      max-width: 310px;
     }
 
-    .thumb-box {
-      width: 44px;
-      height: 44px;
+    .feed-thumb {
+      width: 58px;
+      height: 58px;
       border-radius: 5px;
-      background: #eef2f6;
-      border: 1px solid #dbe2ea;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      text-align: center;
       cursor: pointer;
-      font-size: 20px;
     }
 
-    .thumb-box img {
+    .feed-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .att-info {
+    .feed-body {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      min-width: 0;
-      flex: 1;
     }
 
-    .att-top-line {
+    .feed-meta-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .feed-legenda-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .feed-legenda-empty {
+      font-size: 12px;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .feed-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .att-link {
-      color: #0b57d0;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      gap: 10px;
+      margin-top: 2px;
       font-size: 12px;
     }
-    .att-link:hover { text-decoration: underline; }
 
-    .att-badge {
-      font-size: 9px;
-      background: #e2e8f0;
-      color: #334155;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 700;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    .att-legenda-input {
-      width: 100%;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-size: 11px;
-      color: #334155;
-      background: #f8fafc;
-      outline: none;
-    }
-    .att-legenda-input:focus {
-      border-color: var(--azul-btn);
-      background: #fff;
-    }
-
-    .att-del {
-      color: #888;
+    .action-link {
+      color: #1d4ed8;
+      font-weight: 600;
       cursor: pointer;
-      font-weight: bold;
-      padding: 2px 4px;
-      align-self: flex-start;
+      text-decoration: none;
     }
-    .att-del:hover { color: red; }
+    .action-link:hover { text-decoration: underline; }
 
-    /* TÍTULO E TEXTO PAUTADO ESTILO SOMNOTE */
+    .action-del {
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .action-del:hover { color: #dc2626; }
+
+    /* TÍTULO E TEXTO PAUTADO */
     .note-title-input {
       width: 100%;
-      padding: 10px 16px;
-      font-size: 16px;
+      padding: 9px 14px;
+      font-size: 15px;
       font-weight: 700;
       border: none;
-      border-bottom: 1px solid #e5e5e5;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
       outline: none;
       color: #000;
     }
 
     .lined-textarea {
+      min-height: 150px;
       flex: 1;
       width: 100%;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border: none;
       outline: none;
       resize: none;
-      font-size: 15px;
-      line-height: 32px;
+      font-size: 14px;
+      line-height: 30px;
       color: #111;
-      background-image: linear-gradient(to bottom, transparent 31px, #e8eef3 32px);
-      background-size: 100% 32px;
+      background-image: linear-gradient(to bottom, transparent 29px, #e8eef3 30px);
+      background-size: 100% 30px;
       background-attachment: local;
     }
 
-    /* MODAIS (VISUALIZADOR + CONFIGURAÇÃO TELEGRAM) */
+    /* MODAIS */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -573,28 +559,27 @@
     .config-box {
       background: #fff;
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
     }
 
     .modal-top {
-      padding: 12px 16px;
+      padding: 11px 15px;
       background: #1e293b;
       color: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      font-size: 13px;
       gap: 10px;
     }
 
     .config-body {
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       font-size: 13px;
     }
 
@@ -636,13 +621,11 @@
       object-fit: contain;
     }
 
-    /* RESPONSIVO CELULAR */
     @media (max-width: 768px) {
       .main-container { flex-direction: column; }
-      aside { width: 100%; height: 32vh; border-right: none; border-bottom: 2px solid #ccc; }
-      main { height: 68vh; }
+      aside { width: 100%; height: 28vh; border-right: none; border-bottom: 2px solid #cbd5e1; }
+      main { height: 72vh; }
       .logo span { display: none; }
-      .attachment-card { max-width: 100%; width: 100%; }
     }
   </style>
 </head>
@@ -651,83 +634,76 @@
   <header>
     <div class="logo">📒 somnote <span>Cofre Pessoal</span></div>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar exame, remédio, legenda, PDF..." oninput="renderSidebar()">
+      <input type="text" id="searchInput" placeholder="Buscar na legenda ou nota..." oninput="renderSidebar()">
     </div>
     <div class="header-actions">
-      <button class="btn-header" onclick="abrirConfigTelegram()" title="Configurar Bot Telegram">✈️ Bot</button>
-      <button class="btn-header" onclick="exportarBackup()" title="Baixar cópia das notas">⬇️ Backup</button>
-      <button class="btn-header" onclick="document.getElementById('importInput').click()" title="Restaurar cópia">⬆️ Restaurar</button>
+      <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
+      <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
+      <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
       <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
     </div>
   </header>
 
   <div class="main-container">
-    <!-- BARRA LATERAL -->
     <aside>
       <div class="new-note-bar">
-        <button class="btn-new-note" onclick="novaNota()">➕ New Note (Nova Nota)</button>
+        <button class="btn-new-note" onclick="novaNota()">➕ New Note</button>
       </div>
       <div class="list-header">
-        <span>Pastas / Categorias</span>
+        <span>Pastas</span>
         <span id="totalNotasCount">0</span>
       </div>
       <div class="tree-scroll" id="sidebarTree"></div>
       <div class="recycle-bar" id="recycleBar" onclick="alternarLixeira()">
-        <span>🗑️ Recycle bin (<span id="trashCount">0</span>)</span>
-        <button class="btn-empty-trash" onclick="event.stopPropagation(); esvaziarLixeira()">Empty</button>
+        <span>🗑️ Lixeira (<span id="trashCount">0</span>)</span>
+        <button class="btn-empty-trash" onclick="event.stopPropagation(); esvaziarLixeira()">Limpar</button>
       </div>
     </aside>
 
-    <!-- EDITOR PRINCIPAL -->
     <main>
       <div class="editor-toolbar">
-        <div class="toolbar-left">
+        <div class="toolbar-group">
           <button class="btn-save" id="btnSave" onclick="salvarNota(true)">💾 Save & Telegram</button>
-          <button class="btn-tg" id="btnSendOnly" onclick="enviarNotaAtualParaTelegram()" title="Enviar legenda, anexos e nota completa ao canal">✈️ Enviar Nota + Anexos</button>
-          <button class="btn-cancel" onclick="cancelarEdicao()">Cancel</button>
+          <button class="btn-tg" id="btnSendOnly" onclick="enviarNotaAtualParaTelegram()">✈️ Enviar ao Canal</button>
+          <button class="btn-cancel" onclick="cancelarEdicao()">Cancelar</button>
           <button class="btn-delete-note" id="btnDelete" onclick="moverParaLixeira()" style="display:none;">🗑️ Excluir</button>
-          <button class="btn-save" id="btnRestore" onclick="restaurarNota()" style="display:none; background:#3498db;">♻️ Restaurar</button>
+          <button class="btn-save" id="btnRestore" onclick="restaurarNota()" style="display:none; background:#2563eb;">♻️ Restaurar</button>
         </div>
-        <div class="toolbar-right">
-          <button class="btn-link-att" onclick="toggleBarraLink()">🔗 Link Catbox</button>
+        <div class="toolbar-group">
           <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
           <button class="btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo Local</button>
         </div>
       </div>
 
-      <!-- PAINEL RÁPIDO PARA COLAR LINK COM LEGENDA -->
-      <div class="link-input-bar" id="linkInputBar">
-        <input type="url" id="inputLinkUrl" class="link-url-field" placeholder="Cole o link do Catbox ou PDF/Imagem (https://...)">
-        <input type="text" id="inputLinkNome" class="link-name-field" placeholder="Nome (ex: Exame.pdf)">
-        <input type="text" id="inputLinkLegenda" class="link-leg-field" placeholder="Legenda do anexo (opcional)">
-        <button class="btn-save" onclick="confirmarLinkAnexo()">➕ Anexar</button>
-        <button class="btn-cancel" onclick="toggleBarraLink()">✕</button>
-      </div>
-
       <div class="meta-bar">
-        <span>📅 Criado: <strong id="metaCriado">--</strong></span>
-        <span>🔄 Atualizado: <strong id="metaAtualizado">--</strong></span>
-        <span>📁 Pasta: 
-          <select id="notaPasta" class="folder-select">
-            <option value="MY DOCS REMÉDIOS">MY DOCS REMÉDIOS</option>
-            <option value="MY DOCS EXAMES">MY DOCS EXAMES</option>
-            <option value="MY DOCS PESSOAIS">MY DOCS PESSOAIS</option>
-            <option value="MY DOCS BOLETOS, CONTRATOS, ETC">MY DOCS BOLETOS, CONTRATOS, ETC</option>
-          </select>
-        </span>
-        <span class="tg-status-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Clique para colar o Token</span>
+        <span>📅 <strong id="metaCriado">Nova nota</strong></span>
+        <span>📁 <select id="notaPasta" class="folder-select">
+          <option value="MY DOCS REMÉDIOS">MY DOCS REMÉDIOS</option>
+          <option value="MY DOCS EXAMES">MY DOCS EXAMES</option>
+          <option value="MY DOCS PESSOAIS">MY DOCS PESSOAIS</option>
+          <option value="MY DOCS BOLETOS, CONTRATOS, ETC">MY DOCS BOLETOS, CONTRATOS, ETC</option>
+        </select></span>
+        <span class="tg-status-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Configurar</span>
       </div>
 
-      <div class="attachments-panel">
-        <div class="attachments-header">
-          <span>📎 Attachment File (<span id="attCount">0</span> anexos)</span>
-          <span style="font-size:11px; color:#64748b; font-weight:500;">Clique na miniatura/nome para abrir • Edite a legenda direto na caixa</span>
+      <!-- BLOCO ESTILO DIÁRIO: 1 OU VÁRIOS LINKS + LEGENDA -->
+      <div class="diario-box">
+        <textarea id="diarioLinksInput" class="diario-links-area" placeholder="Cole 1 ou vários links diretos de fotos ou PDFs (um por linha, https://...)"></textarea>
+        <div class="diario-legenda-row">
+          <input type="text" id="diarioLegendaInput" class="diario-legenda-input" placeholder="Legenda para o anexo ou foto...">
+          <button type="button" class="btn-salvar-item" onclick="adicionarLinksComLegenda()">Salvar</button>
         </div>
-        <div class="attachments-list" id="attachmentsList"></div>
       </div>
 
-      <input type="text" id="notaTitulo" class="note-title-input" placeholder="Ex: 11/12/26. EXS Laboratoriais ou Receita...">
-      <textarea id="notaConteudo" class="lined-textarea" placeholder="Escreva suas anotações da consulta, conduta, medicamentos ou detalhes do documento aqui..."></textarea>
+      <!-- FEED DE ITENS COM MINIATURA E LEGENDA VISÍVEL -->
+      <div class="feed-section">
+        <div class="feed-counter" id="feedCounter">Exibindo 0 item(ns)</div>
+        <div class="feed-list" id="attachmentsList"></div>
+      </div>
+
+      <!-- TÍTULO E TEXTO PAUTADO DA NOTA -->
+      <input type="text" id="notaTitulo" class="note-title-input" placeholder="Título da nota (ex: Exames 11/12/2026)...">
+      <textarea id="notaConteudo" class="lined-textarea" placeholder="Anotações complementares da nota..."></textarea>
     </main>
   </div>
 
@@ -737,7 +713,7 @@
       <div class="modal-top">
         <span id="modalTitle" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Visualizador</span>
         <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
-          <a id="modalExternalLink" href="#" target="_blank" style="color:#95c93d; font-weight:bold; text-decoration:none;">↗ Abrir em Nova Aba</a>
+          <a id="modalExternalLink" href="#" target="_blank" style="color:#95c93d; font-weight:bold; text-decoration:none;">Abrir link ↗</a>
           <button onclick="fecharModal()" style="background:#e05a47; color:white; border:none; padding:5px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">Fechar ✕</button>
         </div>
       </div>
@@ -749,37 +725,36 @@
   <div class="modal-overlay" id="tgConfigModal" onclick="fecharConfigTelegram()">
     <div class="config-box" onclick="event.stopPropagation()">
       <div class="modal-top">
-        <span style="font-weight:700;">✈️ Ligar ao Canal Cofre Pessoal</span>
+        <span style="font-weight:700;">✈️ Bot & Canal Cofre Pessoal</span>
         <button onclick="fecharConfigTelegram()" style="background:#e05a47; color:white; border:none; padding:4px 10px; border-radius:4px; cursor:pointer; font-weight:bold;">✕</button>
       </div>
       <div class="config-body">
         <div>
-          <label>1. Token do Bot (@BotFather):</label>
-          <input type="password" id="cfgTgToken" placeholder="Cole aqui o token do CofrePessoal_bot">
+          <label>Token do Bot (@BotFather):</label>
+          <input type="password" id="cfgTgToken" placeholder="Cole o token do seu bot">
         </div>
         <div>
-          <label>2. ID do Canal Privado (Cofre Pessoal):</label>
+          <label>ID do Canal Privado (Cofre Pessoal):</label>
           <input type="text" id="cfgTgChatId" value="-1005945399051">
-          <small style="color:#64748b; display:block; margin-top:4px;">ID do canal privado <strong>Cofre Pessoal</strong> já preenchido.</small>
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
           <input type="checkbox" id="cfgTgAutoSend" checked>
-          Enviar automaticamente (texto, legendas e nota anexa) ao clicar em Save
+          Enviar ao canal automaticamente ao clicar em Save & Telegram
         </label>
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
           <input type="checkbox" id="cfgTgAttachNoteTxt" checked>
-          Anexar arquivo de texto (.txt) com o resumo completo da nota ao enviar
+          Anexar resumo completo da nota (.txt) junto ao envio
         </label>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
-          <button type="button" class="btn-tg" onclick="testarConexaoTelegram()">🧪 Testar Envio</button>
-          <button type="button" class="btn-save" onclick="salvarConfigTelegram()">💾 Salvar Config</button>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+          <button type="button" class="btn-tg" onclick="testarConexaoTelegram()">🧪 Testar</button>
+          <button type="button" class="btn-save" onclick="salvarConfigTelegram()">💾 Salvar</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "SOMNOTE_PESSOAL_NOTAS_V1";
+    const STORAGE_KEY = "SOMNOTE_DIARIO_MISTO_V1";
     const TG_CFG_KEY = "SOMNOTE_TG_CONFIG_V1";
     const CANAL_PADRAO_ID = "-1005945399051";
 
@@ -807,7 +782,6 @@
       novaNota();
     };
 
-    /* ================= CONFIGURAÇÃO TELEGRAM ================= */
     function getTgConfig() {
       try {
         const saved = JSON.parse(localStorage.getItem(TG_CFG_KEY));
@@ -820,10 +794,10 @@
       const cfg = getTgConfig();
       const pill = document.getElementById("tgStatusPill");
       if (cfg.token && cfg.chatId) {
-        pill.innerText = "✈️ Cofre Pessoal: Conectado";
+        pill.innerText = "✈️ Canal Conectado";
         pill.classList.add("ok");
       } else {
-        pill.innerText = "✈️ Bot: Clique para colar o Token";
+        pill.innerText = "✈️ Bot: Configurar Token";
         pill.classList.remove("ok");
       }
     }
@@ -854,32 +828,25 @@
     async function testarConexaoTelegram() {
       const token = document.getElementById("cfgTgToken").value.trim();
       const chatId = document.getElementById("cfgTgChatId").value.trim() || CANAL_PADRAO_ID;
-      if (!token) {
-        alert("Cole primeiro o Token do Bot (@BotFather).");
-        return;
-      }
+      if (!token) return alert("Cole o Token do Bot primeiro.");
       try {
         const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: "✅ SomNote conectado ao canal Cofre Pessoal!"
-          })
+          body: JSON.stringify({ chat_id: chatId, text: "✅ SomNote + Diário conectado ao Cofre Pessoal!" })
         });
         const json = await res.json();
         if (json.ok) {
           salvarConfigTelegram();
-          alert("Sucesso! Mensagem enviada para o canal Cofre Pessoal.");
+          alert("Mensagem enviada ao canal Cofre Pessoal!");
         } else {
-          alert("Erro do Telegram: " + json.description);
+          alert("Erro: " + json.description);
         }
-      } catch (err) {
-        alert("Falha ao enviar teste: " + err.message);
+      } catch (e) {
+        alert("Falha de rede: " + e.message);
       }
     }
 
-    /* ================= ENVIO DE LEGENDAS, ANEXOS E NOTA ANEXA ================= */
     function dataUrlParaBlob(dataUrl) {
       const partes = dataUrl.split(",");
       const mime = partes[0].match(/:(.*?);/)[1];
@@ -890,18 +857,12 @@
     }
 
     function montarResumoNotaTxt(nota) {
-      let txt = `PASTA: ${nota.pasta}\n`;
-      txt += `TÍTULO: ${nota.titulo}\n`;
-      txt += `CRIADO: ${nota.criado}\n`;
-      txt += `ATUALIZADO: ${nota.atualizado}\n`;
-      txt += `----------------------------------------\n`;
-      txt += `CONTEÚDO DA NOTA:\n${nota.conteudo || "(Sem texto)"}\n`;
-      txt += `----------------------------------------\n`;
-      txt += `ANEXOS E LEGENDAS (${(nota.anexos || []).length}):\n`;
+      let txt = `PASTA: ${nota.pasta}\nTÍTULO: ${nota.titulo}\nDATA: ${nota.atualizado}\n`;
+      txt += `----------------------------------------\nNOTA:\n${nota.conteudo || "(Sem texto)"}\n`;
+      txt += `----------------------------------------\nITENS (${(nota.anexos || []).length}):\n`;
       (nota.anexos || []).forEach((a, i) => {
-        txt += `${i + 1}. ${a.nome} [${a.tipo.toUpperCase()} / ${a.origem.toUpperCase()}]\n`;
-        if (a.legenda) txt += `   Legenda: ${a.legenda}\n`;
-        if (a.origem === "link") txt += `   Link: ${a.url}\n`;
+        txt += `${i + 1}. [${a.dataItem || nota.atualizado}] ${a.legenda || "(Sem legenda)"}\n`;
+        txt += `   Arquivo/Link: ${a.nome} (${a.origem === "link" ? a.url : "Local"})\n`;
       });
       return txt;
     }
@@ -910,103 +871,72 @@
       const cfg = getTgConfig();
       if (!cfg.token || !cfg.chatId) return false;
 
-      const anexos = nota.anexos || [];
-      const listaAnexosTexto = anexos.map(a => {
-        const leg = a.legenda ? ` — _${a.legenda}_` : "";
-        const ref = a.origem === "link" ? `\n   🔗 ${a.url}` : " [Arquivo Local]";
-        return `• *${a.nome}*${leg}${ref}`;
+      const itens = nota.anexos || [];
+      const linhasItens = itens.map(a => {
+        const leg = a.legenda ? `*${a.legenda}*` : "_(Sem legenda)_";
+        const linkParte = a.origem === "link" ? `\n   🔗 ${a.url}` : ` [Arquivo: ${a.nome}]`;
+        return `• ${leg} (${a.dataItem || ""})${linkParte}`;
       }).join("\n");
 
-      let textoMsg = `📒 *${nota.pasta}*\n`;
-      textoMsg += `📌 *${nota.titulo}*\n`;
-      textoMsg += `🕒 ${nota.atualizado}\n`;
-      if (nota.conteudo && nota.conteudo.trim()) {
-        textoMsg += `\n${nota.conteudo.trim()}\n`;
-      }
-      if (listaAnexosTexto) {
-        textoMsg += `\n📎 *Anexos & Legendas:*\n${listaAnexosTexto}`;
-      }
+      let msg = `📒 *${nota.pasta}*\n📌 *${nota.titulo}*\n🕒 ${nota.atualizado}`;
+      if (nota.conteudo && nota.conteudo.trim()) msg += `\n\n${nota.conteudo.trim()}`;
+      if (linhasItens) msg += `\n\n🗂️ *Itens & Legendas:*\n${linhasItens}`;
 
-      const resMsg = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
+      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: cfg.chatId,
-          text: textoMsg.slice(0, 4090),
+          text: msg.slice(0, 4090),
           parse_mode: "Markdown",
           disable_web_page_preview: true
         })
       });
-      const jsonMsg = await resMsg.json();
-      if (!jsonMsg.ok) {
-        throw new Error(jsonMsg.description || "Erro ao enviar mensagem ao Telegram");
-      }
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.description || "Erro ao enviar ao Telegram");
 
-      // Envia arquivos locais com legenda individual
-      const anexosLocais = anexos.filter(a => a.origem === "local" && a.url);
-      for (const att of anexosLocais) {
-        const blob = dataUrlParaBlob(att.url);
+      for (const att of itens.filter(a => a.origem === "local" && a.url)) {
         const formData = new FormData();
         formData.append("chat_id", cfg.chatId);
-        formData.append("document", blob, att.nome);
-        const capParts = [`${nota.titulo}`, att.nome];
-        if (att.legenda) capParts.push(`Legenda: ${att.legenda}`);
-        formData.append("caption", capParts.join(" | ").slice(0, 1020));
-
-        await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, {
-          method: "POST",
-          body: formData
-        });
+        formData.append("document", dataUrlParaBlob(att.url), att.nome);
+        formData.append("caption", (att.legenda || `${nota.titulo} - ${att.nome}`).slice(0, 1020));
+        await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, { method: "POST", body: formData });
       }
 
-      // Envia a nota completa anexada como arquivo .txt se ativado
       if (cfg.attachNoteTxt !== false) {
-        const nomeLimpo = (nota.titulo || "Nota").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 35);
-        const blobTxt = new Blob([montarResumoNotaTxt(nota)], { type: "text/plain;charset=utf-8" });
+        const slug = (nota.titulo || "Nota").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 30);
         const formTxt = new FormData();
         formTxt.append("chat_id", cfg.chatId);
-        formTxt.append("document", blobTxt, `Nota_${nomeLimpo}.txt`);
-        formTxt.append("caption", `📄 Nota anexada: ${nota.titulo} (${nota.pasta})`.slice(0, 1020));
-
-        await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, {
-          method: "POST",
-          body: formTxt
-        });
+        formTxt.append("document", new Blob([montarResumoNotaTxt(nota)], { type: "text/plain;charset=utf-8" }), `Nota_${slug}.txt`);
+        formTxt.append("caption", `📄 Nota completa: ${nota.titulo}`.slice(0, 1020));
+        await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, { method: "POST", body: formTxt });
       }
-
       return true;
     }
 
     async function enviarNotaAtualParaTelegram() {
       const cfg = getTgConfig();
-      if (!cfg.token || !cfg.chatId) {
-        abrirConfigTelegram();
-        return;
-      }
+      if (!cfg.token || !cfg.chatId) return abrirConfigTelegram();
       await salvarNota(false);
       const nota = todasNotas.find(n => n.id === notaAtualId);
       if (!nota) return;
-
       const btn = document.getElementById("btnSendOnly");
-      const textoAntigo = btn.innerText;
       btn.innerText = "⏳ Enviando...";
       btn.disabled = true;
       try {
         await enviarParaTelegram(nota);
-        alert("Nota, legendas e anexos enviados para o canal Cofre Pessoal!");
-      } catch (err) {
-        alert("Erro ao enviar para o Telegram: " + err.message);
+        alert("Enviado ao canal Cofre Pessoal!");
+      } catch (e) {
+        alert("Erro ao enviar: " + e.message);
       } finally {
-        btn.innerText = textoAntigo;
+        btn.innerText = "✈️ Enviar ao Canal";
         btn.disabled = false;
       }
     }
 
-    /* ================= BANCO LOCAL & INTERFACE SOMNOTE ================= */
     function carregarDoNavegador() {
       try {
-        const salvo = localStorage.getItem(STORAGE_KEY);
-        todasNotas = salvo ? JSON.parse(salvo) : [];
+        todasNotas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
       } catch (e) {
         todasNotas = [];
       }
@@ -1017,14 +947,117 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(todasNotas));
       } catch (e) {
-        alert("Limite de armazenamento local do navegador atingido. Prefira links do Catbox para arquivos maiores e faça Backup.");
+        alert("Espaço local cheio. Use links do Catbox e exporte Backup.");
       }
     }
 
-    function formatarDataAgora() {
+    function formatarDataCurta() {
       const d = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const p = n => String(n).padStart(2, "0");
+      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
+    }
+
+    function formatarDataHora() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, "0");
+      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function detectarTipo(urlOuNome, mime = "") {
+      const s = (urlOuNome + " " + mime).toLowerCase();
+      if (s.includes(".pdf") || s.includes("application/pdf")) return "pdf";
+      if (/\.(png|jpe?g|gif|webp|bmp|svg)(\?|$)/.test(s) || mime.startsWith("image/")) return "imagem";
+      return "link";
+    }
+
+    function adicionarLinksComLegenda() {
+      const rawLinks = document.getElementById("diarioLinksInput").value;
+      const legenda = document.getElementById("diarioLegendaInput").value.trim();
+      const urls = rawLinks.split(/\r?\n/).map(u => u.trim()).filter(Boolean);
+
+      if (urls.length === 0) {
+        alert("Cole pelo menos um link (https://...) no campo acima.");
+        return;
+      }
+
+      const hoje = formatarDataCurta();
+      urls.forEach((url, idx) => {
+        const partes = url.split("?")[0].split("/");
+        const nomePadrao = partes[partes.length - 1] || `Item_${idx + 1}`;
+        const tipo = detectarTipo(url);
+        anexosAtuais.unshift({
+          origem: "link",
+          tipo: tipo,
+          nome: decodeURIComponent(nomePadrao),
+          legenda: urls.length > 1 && legenda ? `${legenda} (${idx + 1})` : legenda,
+          dataItem: hoje,
+          url: url
+        });
+      });
+
+      document.getElementById("diarioLinksInput").value = "";
+      document.getElementById("diarioLegendaInput").value = "";
+      renderAnexos();
+    }
+
+    function adicionarArquivosLocais(event) {
+      const legenda = document.getElementById("diarioLegendaInput").value.trim();
+      const hoje = formatarDataCurta();
+      Array.from(event.target.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          anexosAtuais.unshift({
+            origem: "local",
+            tipo: detectarTipo(file.name, file.type),
+            nome: file.name,
+            legenda: legenda,
+            dataItem: hoje,
+            url: e.target.result
+          });
+          renderAnexos();
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("diarioLegendaInput").value = "";
+      event.target.value = "";
+    }
+
+    function renderAnexos() {
+      const list = document.getElementById("attachmentsList");
+      list.innerHTML = "";
+      document.getElementById("feedCounter").innerText = `Exibindo ${anexosAtuais.length} de ${anexosAtuais.length} registro(s)`;
+
+      anexosAtuais.forEach((att, idx) => {
+        const isImg = att.tipo === "imagem";
+        const thumbHtml = isImg
+          ? `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`
+          : (att.tipo === "pdf" ? "PDF" : "Sem prévia");
+
+        const legHtml = att.legenda
+          ? `<div class="feed-legenda-text">${att.legenda}</div>`
+          : `<div class="feed-legenda-empty">(Sem legenda) — ${att.nome}</div>`;
+
+        const card = document.createElement("div");
+        card.className = "feed-card";
+        card.innerHTML = `
+          <div class="feed-thumb" onclick="visualizarAnexo(${idx})">${thumbHtml}</div>
+          <div class="feed-body">
+            <div class="feed-meta-line">${att.dataItem || formatarDataCurta()} • ${att.nome}</div>
+            ${legHtml}
+            <div class="feed-actions">
+              <span class="action-link" onclick="visualizarAnexo(${idx})">Ampliar</span>
+              <a class="action-link" href="${att.url}" target="_blank">Abrir link</a>
+            </div>
+          </div>
+          <span class="action-del" title="Remover" onclick="removerAnexo(${idx})">✕</span>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function removerAnexo(idx) {
+      anexosAtuais.splice(idx, 1);
+      renderAnexos();
     }
 
     function renderSidebar() {
@@ -1034,59 +1067,49 @@
 
       const ativas = todasNotas.filter(n => n.status !== "LIXEIRA");
       const lixeira = todasNotas.filter(n => n.status === "LIXEIRA");
-
       document.getElementById("totalNotasCount").innerText = ativas.length;
       document.getElementById("trashCount").innerText = lixeira.length;
       document.getElementById("recycleBar").classList.toggle("active", vendoLixeira);
 
       if (vendoLixeira) {
-        if (lixeira.length === 0) {
-          container.innerHTML = `<div style="padding:16px; color:#777; font-size:13px;">Lixeira vazia.</div>`;
-        } else {
-          lixeira.forEach(nota => container.appendChild(criarElementoNota(nota)));
-        }
+        container.innerHTML = lixeira.length ? "" : `<div style="padding:14px; color:#64748b; font-size:12px;">Lixeira vazia.</div>`;
+        lixeira.forEach(n => container.appendChild(criarLinhaNota(n)));
         return;
       }
 
       PASTAS_PADRAO.forEach(pasta => {
-        const notasDaPasta = ativas.filter(n => {
+        const lista = ativas.filter(n => {
           if (n.pasta !== pasta) return false;
           if (!termo) return true;
-          const textoAnexos = (n.anexos || []).map(a => `${a.nome} ${a.legenda || ""} ${a.url || ""}`).join(" ").toLowerCase();
-          return (n.titulo + " " + n.conteudo + " " + textoAnexos).toLowerCase().includes(termo);
+          const itensTxt = (n.anexos || []).map(a => `${a.nome} ${a.legenda || ""} ${a.url || ""}`).join(" ").toLowerCase();
+          return (n.titulo + " " + n.conteudo + " " + itensTxt).toLowerCase().includes(termo);
         });
 
-        const folderDiv = document.createElement("div");
-        folderDiv.className = "folder-item";
-        const isOpen = termo ? notasDaPasta.length > 0 : !!pastasAbertas[pasta];
-
-        folderDiv.innerHTML = `
+        const div = document.createElement("div");
+        div.className = "folder-item";
+        const aberta = termo ? lista.length > 0 : !!pastasAbertas[pasta];
+        div.innerHTML = `
           <div class="folder-row" onclick="togglePasta('${pasta}')">
-            <div class="folder-name">${isOpen ? "📂" : "📁"} ${pasta}</div>
-            <span class="badge-count">${notasDaPasta.length}</span>
+            <div class="folder-name">${aberta ? "📂" : "📁"} ${pasta}</div>
+            <span class="badge-count">${lista.length}</span>
           </div>
         `;
-
-        if (isOpen) {
+        if (aberta) {
           const sub = document.createElement("div");
           sub.className = "notes-sublist";
-          notasDaPasta.forEach(nota => sub.appendChild(criarElementoNota(nota)));
-          folderDiv.appendChild(sub);
+          lista.forEach(n => sub.appendChild(criarLinhaNota(n)));
+          div.appendChild(sub);
         }
-
-        container.appendChild(folderDiv);
+        container.appendChild(div);
       });
     }
 
-    function criarElementoNota(nota) {
+    function criarLinhaNota(nota) {
       const row = document.createElement("div");
       row.className = "note-row" + (nota.id === notaAtualId ? " active" : "");
-      const temAnexo = nota.anexos && nota.anexos.length > 0 ? "📎" : "📄";
-      const dataCurta = (nota.criado || "").split(" ")[0].slice(0, 5);
-
       row.innerHTML = `
-        <div class="note-row-title">${temAnexo} ${nota.titulo || "(Sem título)"}</div>
-        <div class="note-row-date">${dataCurta}</div>
+        <div class="note-row-title">${nota.titulo || "(Sem título)"}</div>
+        <div class="note-row-date">${(nota.criado || "").slice(0, 5)}</div>
       `;
       row.onclick = () => abrirNota(nota);
       return row;
@@ -1107,11 +1130,11 @@
       anexosAtuais = [];
       document.getElementById("notaTitulo").value = "";
       document.getElementById("notaConteudo").value = "";
+      document.getElementById("diarioLinksInput").value = "";
+      document.getElementById("diarioLegendaInput").value = "";
       document.getElementById("metaCriado").innerText = "Nova nota";
-      document.getElementById("metaAtualizado").innerText = "--";
       document.getElementById("btnDelete").style.display = "none";
       document.getElementById("btnRestore").style.display = "none";
-      document.getElementById("linkInputBar").style.display = "none";
       renderAnexos();
       renderSidebar();
     }
@@ -1122,168 +1145,41 @@
       document.getElementById("notaPasta").value = nota.pasta || PASTAS_PADRAO[0];
       document.getElementById("notaTitulo").value = nota.titulo || "";
       document.getElementById("notaConteudo").value = nota.conteudo || "";
-      document.getElementById("metaCriado").innerText = nota.criado || "--";
-      document.getElementById("metaAtualizado").innerText = nota.atualizado || "--";
-
-      const naLixeira = nota.status === "LIXEIRA";
-      document.getElementById("btnDelete").style.display = naLixeira ? "none" : "inline-block";
-      document.getElementById("btnRestore").style.display = naLixeira ? "inline-block" : "none";
-
+      document.getElementById("metaCriado").innerText = nota.criado || "";
+      const lixo = nota.status === "LIXEIRA";
+      document.getElementById("btnDelete").style.display = lixo ? "none" : "inline-block";
+      document.getElementById("btnRestore").style.display = lixo ? "inline-block" : "none";
       renderAnexos();
       renderSidebar();
     }
 
     function cancelarEdicao() {
       if (notaAtualId) {
-        const original = todasNotas.find(n => n.id === notaAtualId);
-        if (original) abrirNota(original);
-      } else {
-        novaNota();
+        const orig = todasNotas.find(n => n.id === notaAtualId);
+        if (orig) return abrirNota(orig);
       }
-    }
-
-    /* ANEXAR VIA LINK (CATBOX / URL EXTERNA) */
-    function toggleBarraLink() {
-      const bar = document.getElementById("linkInputBar");
-      const abrindo = bar.style.display !== "flex";
-      bar.style.display = abrindo ? "flex" : "none";
-      if (abrindo) document.getElementById("inputLinkUrl").focus();
-    }
-
-    function detectarTipoArquivo(urlOuNome, mimeType = "") {
-      const alvo = (urlOuNome + " " + mimeType).toLowerCase();
-      if (alvo.includes(".pdf") || alvo.includes("application/pdf")) return "pdf";
-      return "imagem";
-    }
-
-    function confirmarLinkAnexo() {
-      const url = document.getElementById("inputLinkUrl").value.trim();
-      let nome = document.getElementById("inputLinkNome").value.trim();
-      const legenda = document.getElementById("inputLinkLegenda").value.trim();
-
-      if (!url || !url.startsWith("http")) {
-        alert("Cole uma URL válida começando com http:// ou https://");
-        return;
-      }
-
-      if (!nome) {
-        const partes = url.split("/");
-        nome = partes[partes.length - 1] || "Anexo_Link";
-      }
-
-      const tipo = detectarTipoArquivo(url + " " + nome);
-
-      anexosAtuais.push({
-        origem: "link",
-        tipo: tipo,
-        nome: nome,
-        legenda: legenda,
-        url: url
-      });
-
-      document.getElementById("inputLinkUrl").value = "";
-      document.getElementById("inputLinkNome").value = "";
-      document.getElementById("inputLinkLegenda").value = "";
-      document.getElementById("linkInputBar").style.display = "none";
-      renderAnexos();
-    }
-
-    /* ANEXAR ARQUIVO LOCAL (IMAGEM OU PDF) */
-    function adicionarArquivosLocais(event) {
-      const files = Array.from(event.target.files);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const tipo = detectarTipoArquivo(file.name, file.type);
-          anexosAtuais.push({
-            origem: "local",
-            tipo: tipo,
-            nome: file.name,
-            legenda: "",
-            tamanho: Math.round(file.size / 1024) + " KB",
-            url: e.target.result
-          });
-          renderAnexos();
-        };
-        reader.readAsDataURL(file);
-      });
-      event.target.value = "";
-    }
-
-    function atualizarLegendaAnexo(idx, valor) {
-      if (anexosAtuais[idx]) {
-        anexosAtuais[idx].legenda = valor;
-      }
-    }
-
-    function renderAnexos() {
-      const list = document.getElementById("attachmentsList");
-      list.innerHTML = "";
-      document.getElementById("attCount").innerText = anexosAtuais.length;
-
-      anexosAtuais.forEach((att, idx) => {
-        const isImg = att.tipo === "imagem";
-        const miniaturaHtml = isImg
-          ? `<img src="${att.url}" alt="${att.nome}" onerror="this.outerHTML='🖼️'">`
-          : `📕`;
-
-        const tagOrigem = att.origem === "link" ? "LINK" : (att.tamanho || "LOCAL");
-        const card = document.createElement("div");
-        card.className = "attachment-card";
-        card.innerHTML = `
-          <div class="thumb-box" title="Clique para abrir" onclick="visualizarAnexo(${idx})">${miniaturaHtml}</div>
-          <div class="att-info">
-            <div class="att-top-line">
-              <span class="att-link" title="${att.nome}" onclick="visualizarAnexo(${idx})">${att.nome}</span>
-              <span class="att-badge">${tagOrigem}</span>
-            </div>
-            <input type="text" class="att-legenda-input" placeholder="Legenda deste anexo..." value="${(att.legenda || "").replace(/"/g, "&quot;")}" oninput="atualizarLegendaAnexo(${idx}, this.value)">
-          </div>
-          <span class="att-del" title="Remover anexo" onclick="removerAnexo(${idx})">✕</span>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function removerAnexo(idx) {
-      anexosAtuais.splice(idx, 1);
-      renderAnexos();
+      novaNota();
     }
 
     async function salvarNota(enviarAuto = true) {
       const pasta = document.getElementById("notaPasta").value;
       const titulo = document.getElementById("notaTitulo").value.trim() || "Sem título";
       const conteudo = document.getElementById("notaConteudo").value;
-      const agora = formatarDataAgora();
+      const agora = formatarDataHora();
       let notaSalva;
 
       if (notaAtualId) {
         const idx = todasNotas.findIndex(n => n.id === notaAtualId);
         if (idx !== -1) {
-          todasNotas[idx].pasta = pasta;
-          todasNotas[idx].titulo = titulo;
-          todasNotas[idx].conteudo = conteudo;
-          todasNotas[idx].atualizado = agora;
-          todasNotas[idx].anexos = anexosAtuais;
-          document.getElementById("metaAtualizado").innerText = agora;
+          todasNotas[idx] = { ...todasNotas[idx], pasta, titulo, conteudo, atualizado: agora, anexos: anexosAtuais };
           notaSalva = todasNotas[idx];
         }
       } else {
         const novoId = "NOTA_" + Date.now();
-        notaSalva = {
-          id: novoId,
-          pasta: pasta,
-          titulo: titulo,
-          conteudo: conteudo,
-          criado: agora,
-          atualizado: agora,
-          anexos: anexosAtuais,
-          status: "ATIVA"
-        };
+        notaSalva = { id: novoId, pasta, titulo, conteudo, criado: agora, atualizado: agora, anexos: anexosAtuais, status: "ATIVA" };
         todasNotas.unshift(notaSalva);
         notaAtualId = novoId;
         document.getElementById("metaCriado").innerText = agora;
-        document.getElementById("metaAtualizado").innerText = agora;
         document.getElementById("btnDelete").style.display = "inline-block";
       }
 
@@ -1298,8 +1194,8 @@
         btn.disabled = true;
         try {
           await enviarParaTelegram(notaSalva);
-        } catch (err) {
-          alert("Nota salva localmente, mas houve erro ao enviar ao Telegram: " + err.message);
+        } catch (e) {
+          alert("Salvo localmente, mas erro no Telegram: " + e.message);
         } finally {
           btn.innerText = "💾 Save & Telegram";
           btn.disabled = false;
@@ -1308,11 +1204,10 @@
     }
 
     function moverParaLixeira() {
-      if (!notaAtualId || !confirm("Mover esta nota para a lixeira?")) return;
+      if (!notaAtualId || !confirm("Mover nota para a lixeira?")) return;
       const idx = todasNotas.findIndex(n => n.id === notaAtualId);
       if (idx !== -1) {
         todasNotas[idx].status = "LIXEIRA";
-        todasNotas[idx].atualizado = formatarDataAgora();
         persistirNoNavegador();
         novaNota();
       }
@@ -1323,7 +1218,6 @@
       const idx = todasNotas.findIndex(n => n.id === notaAtualId);
       if (idx !== -1) {
         todasNotas[idx].status = "ATIVA";
-        todasNotas[idx].atualizado = formatarDataAgora();
         persistirNoNavegador();
         vendoLixeira = false;
         abrirNota(todasNotas[idx]);
@@ -1331,27 +1225,20 @@
     }
 
     function esvaziarLixeira() {
-      if (!confirm("Apagar definitivamente todas as notas da lixeira?")) return;
+      if (!confirm("Esvaziar lixeira permanentemente?")) return;
       todasNotas = todasNotas.filter(n => n.status !== "LIXEIRA");
       persistirNoNavegador();
       novaNota();
     }
 
-    /* VISUALIZADOR EMBUTIDO DE PDF E IMAGEM */
     function visualizarAnexo(idx) {
       const att = anexosAtuais[idx];
       if (!att) return;
-
-      const rotulo = att.legenda ? `${att.nome} — ${att.legenda}` : att.nome;
-      document.getElementById("modalTitle").innerText = rotulo;
+      document.getElementById("modalTitle").innerText = att.legenda ? `${att.legenda} (${att.nome})` : att.nome;
       document.getElementById("modalExternalLink").href = att.url;
-      const body = document.getElementById("modalBody");
-
-      if (att.tipo === "pdf") {
-        body.innerHTML = `<iframe src="${att.url}"></iframe>`;
-      } else {
-        body.innerHTML = `<img src="${att.url}" alt="${rotulo}">`;
-      }
+      document.getElementById("modalBody").innerHTML = att.tipo === "pdf"
+        ? `<iframe src="${att.url}"></iframe>`
+        : `<img src="${att.url}" alt="${att.nome}">`;
       document.getElementById("viewerModal").style.display = "flex";
     }
 
@@ -1360,13 +1247,12 @@
       document.getElementById("modalBody").innerHTML = "";
     }
 
-    /* BACKUP E RESTAURAÇÃO EM JSON */
     function exportarBackup() {
       const blob = new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `somnote_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1375,19 +1261,17 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = e => {
         try {
           const dados = JSON.parse(e.target.result);
           if (Array.isArray(dados)) {
             todasNotas = dados;
             persistirNoNavegador();
             novaNota();
-            alert("Backup restaurado com sucesso!");
-          } else {
-            alert("Arquivo de backup inválido.");
+            alert("Backup restaurado!");
           }
         } catch (err) {
-          alert("Erro ao ler o arquivo JSON.");
+          alert("Arquivo inválido.");
         }
       };
       reader.readAsText(file);
