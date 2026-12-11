@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SomNote Pessoal - Repositório</title>
+  <style>
+    :root {
+      --verde-topo: #4caf78;
+      --verde-escuro: #3d9463;
+      --verde-btn: #95c93d;
+      --vermelho-btn: #e05a47;
+      --azul-btn: #3498db;
+      --cinza-sidebar: #f2f3f5;
+      --cinza-borda: #dcdcdc;
+      --azul-ativo: #d9edf7;
+      --texto-principal: #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      background: #e9ecef;
+      color: var(--texto-principal);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOPO ESTILO SOMNOTE */
+    header {
+      background: var(--verde-topo);
+      color: white;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+      z-index: 10;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 7px 14px 7px 32px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: #ffffff;
+      color: #000;
+    }
+
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 10px;
+      top: 6px;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header {
+      background: rgba(255,255,255,0.22);
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-header:hover { background: rgba(255,255,255,0.35); }
+
+    /* CONTAINER PRINCIPAL */
+    .main-container {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 54px);
+      background: #fff;
+    }
+
+    /* SIDEBAR ESQUERDA */
+    aside {
+      width: 300px;
+      background: var(--cinza-sidebar);
+      border-right: 1px solid var(--cinza-borda);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .new-note-bar {
+      padding: 10px;
+      border-bottom: 1px solid var(--cinza-borda);
+      background: #e9ebee;
+    }
+
+    .btn-new-note {
+      width: 100%;
+      padding: 9px;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-new-note:hover { background: #f8f9fa; border-color: var(--verde-topo); }
+
+    .list-header {
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--cinza-borda);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .tree-scroll {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .folder-item {
+      border-bottom: 1px solid #e2e4e7;
+    }
+
+    .folder-row {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: #f7f8fa;
+      font-weight: 700;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .folder-row:hover { background: #eceff3; }
+
+    .folder-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge-count {
+      background: #dce0e6;
+      color: #333;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .notes-sublist {
+      background: #ffffff;
+    }
+
+    .note-row {
+      padding: 9px 14px 9px 24px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .note-row:hover { background: #f4f9fc; }
+    .note-row.active { background: var(--azul-ativo); font-weight: 700; }
+
+    .note-row-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .note-row-date {
+      font-size: 11px;
+      color: #777;
+      flex-shrink: 0;
+    }
+
+    /* LIXEIRA NO RODAPÉ DA SIDEBAR */
+    .recycle-bar {
+      padding: 10px 14px;
+      background: #e4e6e9;
+      border-top: 1px solid var(--cinza-borda);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .recycle-bar.active { background: #fadbd8; }
+
+    .btn-empty-trash {
+      background: #888;
+      color: white;
+      border: none;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn-empty-trash:hover { background: var(--vermelho-btn); }
+
+    /* ÁREA DO EDITOR À DIREITA */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .editor-toolbar {
+      padding: 10px 18px;
+      background: #f8f9fa;
+      border-bottom: 1px solid var(--cinza-borda);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-save {
+      background: var(--verde-btn);
+      color: white;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-save:hover { background: #82b332; }
+
+    .btn-cancel {
+      background: var(--vermelho-btn);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-link-att {
+      background: var(--azul-btn);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-link-att:hover { background: #2980b9; }
+
+    .btn-attach {
+      background: var(--verde-btn);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-delete-note {
+      background: #fff;
+      color: #c0392b;
+      border: 1px solid #c0392b;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* BARRA INSERIR LINK RÁPIDO */
+    .link-input-bar {
+      display: none;
+      padding: 10px 18px;
+      background: #eef6fc;
+      border-bottom: 1px solid #b8daff;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .link-input-bar input {
+      padding: 6px 10px;
+      border: 1px solid #b0c4de;
+      border-radius: 4px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .link-url-field { flex: 2; min-width: 200px; }
+    .link-name-field { flex: 1; min-width: 140px; }
+
+    /* METADADOS DA NOTA */
+    .meta-bar {
+      padding: 8px 18px;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 12px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #fcfcfc;
+    }
+
+    .folder-select {
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12px;
+      color: #1e293b;
+      background: #fff;
+    }
+
+    /* BARRA DE ANEXOS */
+    .attachments-panel {
+      padding: 9px 18px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--cinza-borda);
+    }
+
+    .attachments-header {
+      font-size: 12px;
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .attachments-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .attachment-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .att-link {
+      color: #0b57d0;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .att-link:hover { text-decoration: underline; }
+
+    .att-badge {
+      font-size: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .att-del {
+      color: #888;
+      cursor: pointer;
+      font-weight: bold;
+      padding-left: 4px;
+    }
+    .att-del:hover { color: red; }
+
+    /* TÍTULO E TEXTO PAUTADO ESTILO SOMNOTE */
+    .note-title-input {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-bottom: 1px solid #e5e5e5;
+      outline: none;
+      color: #000;
+    }
+
+    .lined-textarea {
+      flex: 1;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-size: 15px;
+      line-height: 32px;
+      color: #111;
+      background-image: linear-gradient(to bottom, transparent 31px, #e8eef3 32px);
+      background-size: 100% 32px;
+      background-attachment: local;
+    }
+
+    /* MODAL VISUALIZADOR DE PDF E IMAGEM */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 94vw;
+      height: 92vh;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-top {
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .modal-body {
+      flex: 1;
+      background: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* RESPONSIVO CELULAR */
+    @media (max-width: 768px) {
+      .main-container { flex-direction: column; }
+      aside { width: 100%; height: 38vh; border-right: none; border-bottom: 2px solid #ccc; }
+      main { height: 62vh; }
+      .logo span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">📒 somnote <span>Repositório Pessoal</span></div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar exame, remédio, data, PDF..." oninput="renderSidebar()">
+    </div>
+    <div class="header-actions">
+      <button class="btn-header" onclick="exportarBackup()" title="Baixar cópia das notas">⬇️ Backup</button>
+      <button class="btn-header" onclick="document.getElementById('importInput').click()" title="Restaurar cópia">⬆️ Restaurar</button>
+      <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- BARRA LATERAL -->
+    <aside>
+      <div class="new-note-bar">
+        <button class="btn-new-note" onclick="novaNota()">➕ New Note (Nova Nota)</button>
+      </div>
+      <div class="list-header">
+        <span>Pastas / Categorias</span>
+        <span id="totalNotasCount">0</span>
+      </div>
+      <div class="tree-scroll" id="sidebarTree"></div>
+      <div class="recycle-bar" id="recycleBar" onclick="alternarLixeira()">
+        <span>🗑️ Recycle bin (<span id="trashCount">0</span>)</span>
+        <button class="btn-empty-trash" onclick="event.stopPropagation(); esvaziarLixeira()">Empty</button>
+      </div>
+    </aside>
+
+    <!-- EDITOR PRINCIPAL -->
+    <main>
+      <div class="editor-toolbar">
+        <div class="toolbar-left">
+          <button class="btn-save" onclick="salvarNota()">💾 Save</button>
+          <button class="btn-cancel" onclick="cancelarEdicao()">Cancel</button>
+          <button class="btn-delete-note" id="btnDelete" onclick="moverParaLixeira()" style="display:none;">🗑️ Excluir</button>
+          <button class="btn-save" id="btnRestore" onclick="restaurarNota()" style="display:none; background:#3498db;">♻️ Restaurar</button>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn-link-att" onclick="toggleBarraLink()">🔗 Colar Link (Catbox / URL)</button>
+          <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
+          <button class="btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo Local</button>
+        </div>
+      </div>
+
+      <!-- PAINEL RÁPIDO PARA COLAR LINK DE PDF OU IMAGEM -->
+      <div class="link-input-bar" id="linkInputBar">
+        <input type="url" id="inputLinkUrl" class="link-url-field" placeholder="Cole o link do Catbox ou PDF/Imagem (https://...)">
+        <input type="text" id="inputLinkNome" class="link-name-field" placeholder="Nome do arquivo (ex: Laudo.pdf)">
+        <button class="btn-save" onclick="confirmarLinkAnexo()">➕ Anexar Link</button>
+        <button class="btn-cancel" onclick="toggleBarraLink()">✕</button>
+      </div>
+
+      <div class="meta-bar">
+        <span>📅 Criado: <strong id="metaCriado">--</strong></span>
+        <span>🔄 Atualizado: <strong id="metaAtualizado">--</strong></span>
+        <span>📁 Pasta: 
+          <select id="notaPasta" class="folder-select">
+            <option value="MY DOCS REMÉDIOS">MY DOCS REMÉDIOS</option>
+            <option value="MY DOCS EXAMES">MY DOCS EXAMES</option>
+            <option value="MY DOCS PESSOAIS">MY DOCS PESSOAIS</option>
+            <option value="MY DOCS BOLETOS, CONTRATOS, ETC">MY DOCS BOLETOS, CONTRATOS, ETC</option>
+          </select>
+        </span>
+      </div>
+
+      <div class="attachments-panel">
+        <div class="attachments-header">📎 Attachment File (<span id="attCount">0</span> arquivos)</div>
+        <div class="attachments-list" id="attachmentsList"></div>
+      </div>
+
+      <input type="text" id="notaTitulo" class="note-title-input" placeholder="Ex: 11/12/26. EXS Laboratoriais ou Receita...">
+      <textarea id="notaConteudo" class="lined-textarea" placeholder="Escreva suas anotações da consulta, conduta, medicamentos ou detalhes do documento aqui..."></textarea>
+    </main>
+  </div>
+
+  <!-- MODAL VISUALIZADOR -->
+  <div class="modal-overlay" id="viewerModal" onclick="fecharModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span id="modalTitle" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Visualizador</span>
+        <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+          <a id="modalExternalLink" href="#" target="_blank" style="color:#95c93d; font-weight:bold; text-decoration:none;">↗ Abrir em Nova Aba</a>
+          <button onclick="fecharModal()" style="background:#e05a47; color:white; border:none; padding:5px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">Fechar ✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "SOMNOTE_PESSOAL_NOTAS_V1";
+    const PASTAS_PADRAO = [
+      "MY DOCS REMÉDIOS",
+      "MY DOCS EXAMES",
+      "MY DOCS PESSOAIS",
+      "MY DOCS BOLETOS, CONTRATOS, ETC"
+    ];
+
+    let todasNotas = [];
+    let notaAtualId = null;
+    let anexosAtuais = [];
+    let pastasAbertas = {
+      "MY DOCS REMÉDIOS": true,
+      "MY DOCS EXAMES": true,
+      "MY DOCS PESSOAIS": false,
+      "MY DOCS BOLETOS, CONTRATOS, ETC": false
+    };
+    let vendoLixeira = false;
+
+    window.onload = () => {
+      carregarDoNavegador();
+      novaNota();
+    };
+
+    function carregarDoNavegador() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        todasNotas = salvo ? JSON.parse(salvo) : [];
+      } catch (e) {
+        todasNotas = [];
+      }
+      renderSidebar();
+    }
+
+    function persistirNoNavegador() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(todasNotas));
+      } catch (e) {
+        alert("Aviso: limite de armazenamento local do navegador atingido. Prefira anexar via Link (Catbox) para arquivos grandes e faça um Backup.");
+      }
+    }
+
+    function formatarDataAgora() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderSidebar() {
+      const termo = document.getElementById("searchInput").value.toLowerCase();
+      const container = document.getElementById("sidebarTree");
+      container.innerHTML = "";
+
+      const ativas = todasNotas.filter(n => n.status !== "LIXEIRA");
+      const lixeira = todasNotas.filter(n => n.status === "LIXEIRA");
+
+      document.getElementById("totalNotasCount").innerText = ativas.length;
+      document.getElementById("trashCount").innerText = lixeira.length;
+      document.getElementById("recycleBar").classList.toggle("active", vendoLixeira);
+
+      if (vendoLixeira) {
+        if (lixeira.length === 0) {
+          container.innerHTML = `<div style="padding:16px; color:#777; font-size:13px;">Lixeira vazia.</div>`;
+        } else {
+          lixeira.forEach(nota => container.appendChild(criarElementoNota(nota)));
+        }
+        return;
+      }
+
+      PASTAS_PADRAO.forEach(pasta => {
+        const notasDaPasta = ativas.filter(n => {
+          if (n.pasta !== pasta) return false;
+          if (!termo) return true;
+          const textoAnexos = (n.anexos || []).map(a => a.nome + " " + (a.url || "")).join(" ").toLowerCase();
+          return (n.titulo + " " + n.conteudo + " " + textoAnexos).toLowerCase().includes(termo);
+        });
+
+        const folderDiv = document.createElement("div");
+        folderDiv.className = "folder-item";
+        const isOpen = termo ? notasDaPasta.length > 0 : !!pastasAbertas[pasta];
+
+        folderDiv.innerHTML = `
+          <div class="folder-row" onclick="togglePasta('${pasta}')">
+            <div class="folder-name">${isOpen ? "📂" : "📁"} ${pasta}</div>
+            <span class="badge-count">${notasDaPasta.length}</span>
+          </div>
+        `;
+
+        if (isOpen) {
+          const sub = document.createElement("div");
+          sub.className = "notes-sublist";
+          notasDaPasta.forEach(nota => sub.appendChild(criarElementoNota(nota)));
+          folderDiv.appendChild(sub);
+        }
+
+        container.appendChild(folderDiv);
+      });
+    }
+
+    function criarElementoNota(nota) {
+      const row = document.createElement("div");
+      row.className = "note-row" + (nota.id === notaAtualId ? " active" : "");
+      const temAnexo = nota.anexos && nota.anexos.length > 0 ? "📎" : "📄";
+      const dataCurta = (nota.criado || "").split(" ")[0].slice(0, 5);
+
+      row.innerHTML = `
+        <div class="note-row-title">${temAnexo} ${nota.titulo || "(Sem título)"}</div>
+        <div class="note-row-date">${dataCurta}</div>
+      `;
+      row.onclick = () => abrirNota(nota);
+      return row;
+    }
+
+    function togglePasta(pasta) {
+      pastasAbertas[pasta] = !pastasAbertas[pasta];
+      renderSidebar();
+    }
+
+    function alternarLixeira() {
+      vendoLixeira = !vendoLixeira;
+      renderSidebar();
+    }
+
+    function novaNota() {
+      notaAtualId = null;
+      anexosAtuais = [];
+      document.getElementById("notaTitulo").value = "";
+      document.getElementById("notaConteudo").value = "";
+      document.getElementById("metaCriado").innerText = "Nova nota";
+      document.getElementById("metaAtualizado").innerText = "--";
+      document.getElementById("btnDelete").style.display = "none";
+      document.getElementById("btnRestore").style.display = "none";
+      document.getElementById("linkInputBar").style.display = "none";
+      renderAnexos();
+      renderSidebar();
+    }
+
+    function abrirNota(nota) {
+      notaAtualId = nota.id;
+      anexosAtuais = JSON.parse(JSON.stringify(nota.anexos || []));
+      document.getElementById("notaPasta").value = nota.pasta || PASTAS_PADRAO[0];
+      document.getElementById("notaTitulo").value = nota.titulo || "";
+      document.getElementById("notaConteudo").value = nota.conteudo || "";
+      document.getElementById("metaCriado").innerText = nota.criado || "--";
+      document.getElementById("metaAtualizado").innerText = nota.atualizado || "--";
+
+      const naLixeira = nota.status === "LIXEIRA";
+      document.getElementById("btnDelete").style.display = naLixeira ? "none" : "inline-block";
+      document.getElementById("btnRestore").style.display = naLixeira ? "inline-block" : "none";
+
+      renderAnexos();
+      renderSidebar();
+    }
+
+    function cancelarEdicao() {
+      if (notaAtualId) {
+        const original = todasNotas.find(n => n.id === notaAtualId);
+        if (original) abrirNota(original);
+      } else {
+        novaNota();
+      }
+    }
+
+    /* ANEXAR VIA LINK (CATBOX / URL EXTERNA) */
+    function toggleBarraLink() {
+      const bar = document.getElementById("linkInputBar");
+      const abrindo = bar.style.display !== "flex";
+      bar.style.display = abrindo ? "flex" : "none";
+      if (abrindo) document.getElementById("inputLinkUrl").focus();
+    }
+
+    function detectarTipoArquivo(urlOuNome, mimeType = "") {
+      const alvo = (urlOuNome + " " + mimeType).toLowerCase();
+      if (alvo.includes(".pdf") || alvo.includes("application/pdf")) return "pdf";
+      return "imagem";
+    }
+
+    function confirmarLinkAnexo() {
+      const url = document.getElementById("inputLinkUrl").value.trim();
+      let nome = document.getElementById("inputLinkNome").value.trim();
+
+      if (!url || !url.startsWith("http")) {
+        alert("Cole uma URL válida começando com http:// ou https://");
+        return;
+      }
+
+      if (!nome) {
+        const partes = url.split("/");
+        nome = partes[partes.length - 1] || "Anexo_Link";
+      }
+
+      const tipo = detectarTipoArquivo(url + " " + nome);
+
+      anexosAtuais.push({
+        origem: "link",
+        tipo: tipo,
+        nome: nome,
+        url: url
+      });
+
+      document.getElementById("inputLinkUrl").value = "";
+      document.getElementById("inputLinkNome").value = "";
+      document.getElementById("linkInputBar").style.display = "none";
+      renderAnexos();
+    }
+
+    /* ANEXAR ARQUIVO LOCAL (IMAGEM OU PDF PEQUENO) */
+    function adicionarArquivosLocais(event) {
+      const files = Array.from(event.target.files);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const tipo = detectarTipoArquivo(file.name, file.type);
+          anexosAtuais.push({
+            origem: "local",
+            tipo: tipo,
+            nome: file.name,
+            tamanho: Math.round(file.size / 1024) + " KB",
+            url: e.target.result
+          });
+          renderAnexos();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    }
+
+    function renderAnexos() {
+      const list = document.getElementById("attachmentsList");
+      list.innerHTML = "";
+      document.getElementById("attCount").innerText = anexosAtuais.length;
+
+      anexosAtuais.forEach((att, idx) => {
+        const icone = att.tipo === "pdf" ? "📕" : "🖼️";
+        const tagOrigem = att.origem === "link" ? "LINK" : (att.tamanho || "LOCAL");
+        const chip = document.createElement("div");
+        chip.className = "attachment-chip";
+        chip.innerHTML = `
+          <span>${icone}</span>
+          <span class="att-link" onclick="visualizarAnexo(${idx})">${att.nome}</span>
+          <span class="att-badge">${tagOrigem}</span>
+          <span class="att-del" title="Remover anexo" onclick="removerAnexo(${idx})">✕</span>
+        `;
+        list.appendChild(chip);
+      });
+    }
+
+    function removerAnexo(idx) {
+      anexosAtuais.splice(idx, 1);
+      renderAnexos();
+    }
+
+    function salvarNota() {
+      const pasta = document.getElementById("notaPasta").value;
+      const titulo = document.getElementById("notaTitulo").value.trim() || "Sem título";
+      const conteudo = document.getElementById("notaConteudo").value;
+      const agora = formatarDataAgora();
+
+      if (notaAtualId) {
+        const idx = todasNotas.findIndex(n => n.id === notaAtualId);
+        if (idx !== -1) {
+          todasNotas[idx].pasta = pasta;
+          todasNotas[idx].titulo = titulo;
+          todasNotas[idx].conteudo = conteudo;
+          todasNotas[idx].atualizado = agora;
+          todasNotas[idx].anexos = anexosAtuais;
+          document.getElementById("metaAtualizado").innerText = agora;
+        }
+      } else {
+        const novoId = "NOTA_" + Date.now();
+        const nova = {
+          id: novoId,
+          pasta: pasta,
+          titulo: titulo,
+          conteudo: conteudo,
+          criado: agora,
+          atualizado: agora,
+          anexos: anexosAtuais,
+          status: "ATIVA"
+        };
+        todasNotas.unshift(nova);
+        notaAtualId = novoId;
+        document.getElementById("metaCriado").innerText = agora;
+        document.getElementById("metaAtualizado").innerText = agora;
+        document.getElementById("btnDelete").style.display = "inline-block";
+      }
+
+      pastasAbertas[pasta] = true;
+      persistirNoNavegador();
+      renderSidebar();
+    }
+
+    function moverParaLixeira() {
+      if (!notaAtualId || !confirm("Mover esta nota para a lixeira?")) return;
+      const idx = todasNotas.findIndex(n => n.id === notaAtualId);
+      if (idx !== -1) {
+        todasNotas[idx].status = "LIXEIRA";
+        todasNotas[idx].atualizado = formatarDataAgora();
+        persistirNoNavegador();
+        novaNota();
+      }
+    }
+
+    function restaurarNota() {
+      if (!notaAtualId) return;
+      const idx = todasNotas.findIndex(n => n.id === notaAtualId);
+      if (idx !== -1) {
+        todasNotas[idx].status = "ATIVA";
+        todasNotas[idx].atualizado = formatarDataAgora();
+        persistirNoNavegador();
+        vendoLixeira = false;
+        abrirNota(todasNotas[idx]);
+      }
+    }
+
+    function esvaziarLixeira() {
+      if (!confirm("Apagar definitivamente todas as notas da lixeira?")) return;
+      todasNotas = todasNotas.filter(n => n.status !== "LIXEIRA");
+      persistirNoNavegador();
+      novaNota();
+    }
+
+    /* VISUALIZADOR EMBUTIDO DE PDF E IMAGEM */
+    function visualizarAnexo(idx) {
+      const att = anexosAtuais[idx];
+      if (!att) return;
+
+      document.getElementById("modalTitle").innerText = att.nome;
+      document.getElementById("modalExternalLink").href = att.url;
+      const body = document.getElementById("modalBody");
+
+      if (att.tipo === "pdf") {
+        body.innerHTML = `<iframe src="${att.url}"></iframe>`;
+      } else {
+        body.innerHTML = `<img src="${att.url}" alt="${att.nome}">`;
+      }
+      document.getElementById("viewerModal").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("viewerModal").style.display = "none";
+      document.getElementById("modalBody").innerHTML = "";
+    }
+
+    /* BACKUP E RESTAURAÇÃO EM JSON */
+    function exportarBackup() {
+      const blob = new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `somnote_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const dados = JSON.parse(e.target.result);
+          if (Array.isArray(dados)) {
+            todasNotas = dados;
+            persistirNoNavegador();
+            novaNota();
+            alert("Backup restaurado com sucesso!");
+          } else {
+            alert("Arquivo de backup inválido.");
+          }
+        } catch (err) {
+          alert("Erro ao ler o arquivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+  </script>
+</body>
+</html>
