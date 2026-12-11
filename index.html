@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SomNote Pessoal - Telegram & Catbox</title>
+  <title>SomNote Pessoal - Cofre Pessoal</title>
   <style>
     :root {
       --verde-topo: #4caf78;
@@ -388,11 +388,11 @@
 
     .tg-status-pill {
       font-size: 11px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 12px;
       font-weight: 700;
-      background: #e2e8f0;
-      color: #475569;
+      background: #fef3c7;
+      color: #92400e;
       cursor: pointer;
     }
     .tg-status-pill.ok {
@@ -589,7 +589,7 @@
 <body>
 
   <header>
-    <div class="logo">📒 somnote <span>Telegram + Catbox</span></div>
+    <div class="logo">📒 somnote <span>Cofre Pessoal</span></div>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Buscar exame, remédio, data, PDF..." oninput="renderSidebar()">
     </div>
@@ -623,7 +623,7 @@
       <div class="editor-toolbar">
         <div class="toolbar-left">
           <button class="btn-save" id="btnSave" onclick="salvarNota(true)">💾 Save & Telegram</button>
-          <button class="btn-tg" id="btnSendOnly" onclick="enviarNotaAtualParaTelegram()" title="Reenviar nota atual ao bot">✈️ Enviar</button>
+          <button class="btn-tg" id="btnSendOnly" onclick="enviarNotaAtualParaTelegram()" title="Reenviar nota atual ao canal">✈️ Enviar</button>
           <button class="btn-cancel" onclick="cancelarEdicao()">Cancel</button>
           <button class="btn-delete-note" id="btnDelete" onclick="moverParaLixeira()" style="display:none;">🗑️ Excluir</button>
           <button class="btn-save" id="btnRestore" onclick="restaurarNota()" style="display:none; background:#3498db;">♻️ Restaurar</button>
@@ -631,7 +631,7 @@
         <div class="toolbar-right">
           <button class="btn-link-att" onclick="toggleBarraLink()">🔗 Link Catbox</button>
           <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
-          <button class="btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo (PDF/Img)</button>
+          <button class="btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo Local</button>
         </div>
       </div>
 
@@ -654,7 +654,7 @@
             <option value="MY DOCS BOLETOS, CONTRATOS, ETC">MY DOCS BOLETOS, CONTRATOS, ETC</option>
           </select>
         </span>
-        <span class="tg-status-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Não configurado</span>
+        <span class="tg-status-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Clique para colar o Token</span>
       </div>
 
       <div class="attachments-panel">
@@ -685,21 +685,18 @@
   <div class="modal-overlay" id="tgConfigModal" onclick="fecharConfigTelegram()">
     <div class="config-box" onclick="event.stopPropagation()">
       <div class="modal-top">
-        <span style="font-weight:700;">✈️ Ligar ao Bot do Telegram</span>
+        <span style="font-weight:700;">✈️ Ligar ao Canal Cofre Pessoal</span>
         <button onclick="fecharConfigTelegram()" style="background:#e05a47; color:white; border:none; padding:4px 10px; border-radius:4px; cursor:pointer; font-weight:bold;">✕</button>
       </div>
       <div class="config-body">
         <div>
           <label>1. Token do Bot (@BotFather):</label>
-          <input type="password" id="cfgTgToken" placeholder="Ex: 123456789:AAH...">
+          <input type="password" id="cfgTgToken" placeholder="Cole aqui o token do CofrePessoal_bot">
         </div>
         <div>
-          <label>2. Chat ID ou ID do Canal Privado (-100...):</label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="cfgTgChatId" placeholder="Ex: -1001234567890 ou seu ID">
-            <button type="button" class="btn-link-att" onclick="descobrirChatId()" style="white-space:nowrap;">🔍 Buscar ID</button>
-          </div>
-          <small style="color:#64748b; display:block; margin-top:4px;">Dica: envie uma mensagem no canal privado Cofre Pessoal (ou /start no bot) e clique em "Buscar ID".</small>
+          <label>2. ID do Canal Privado (Cofre Pessoal):</label>
+          <input type="text" id="cfgTgChatId" value="-1005945399051">
+          <small style="color:#64748b; display:block; margin-top:4px;">ID do canal privado <strong>Cofre Pessoal</strong> já preenchido.</small>
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
           <input type="checkbox" id="cfgTgAutoSend" checked>
@@ -716,6 +713,7 @@
   <script>
     const STORAGE_KEY = "SOMNOTE_PESSOAL_NOTAS_V1";
     const TG_CFG_KEY = "SOMNOTE_TG_CONFIG_V1";
+    const CANAL_PADRAO_ID = "-1005945399051";
 
     const PASTAS_PADRAO = [
       "MY DOCS REMÉDIOS",
@@ -727,7 +725,6 @@
     let todasNotas = [];
     let notaAtualId = null;
     let anexosAtuais = [];
-    let arquivosBrutosSessao = []; // Guarda File real da sessão atual para envio via sendDocument ao Telegram
     let pastasAbertas = {
       "MY DOCS REMÉDIOS": true,
       "MY DOCS EXAMES": true,
@@ -745,20 +742,20 @@
     /* ================= CONFIGURAÇÃO TELEGRAM ================= */
     function getTgConfig() {
       try {
-        return JSON.parse(localStorage.getItem(TG_CFG_KEY)) || { token: "", chatId: "", autoSend: true };
-      } catch (e) {
-        return { token: "", chatId: "", autoSend: true };
-      }
+        const saved = JSON.parse(localStorage.getItem(TG_CFG_KEY));
+        if (saved) return saved;
+      } catch (e) {}
+      return { token: "", chatId: CANAL_PADRAO_ID, autoSend: true };
     }
 
     function atualizarStatusPillTelegram() {
       const cfg = getTgConfig();
       const pill = document.getElementById("tgStatusPill");
       if (cfg.token && cfg.chatId) {
-        pill.innerText = `✈️ Bot: Conectado (${cfg.chatId})`;
+        pill.innerText = "✈️ Cofre Pessoal: Conectado";
         pill.classList.add("ok");
       } else {
-        pill.innerText = "✈️ Bot: Clique para configurar";
+        pill.innerText = "✈️ Bot: 9182543114:AAEKns1zpp25_H7mDYV3VrHSKBkyoY1VyvQ";
         pill.classList.remove("ok");
       }
     }
@@ -766,7 +763,7 @@
     function abrirConfigTelegram() {
       const cfg = getTgConfig();
       document.getElementById("cfgTgToken").value = cfg.token || "";
-      document.getElementById("cfgTgChatId").value = cfg.chatId || "";
+      document.getElementById("cfgTgChatId").value = cfg.chatId || CANAL_PADRAO_ID;
       document.getElementById("cfgTgAutoSend").checked = cfg.autoSend !== false;
       document.getElementById("tgConfigModal").style.display = "flex";
     }
@@ -777,50 +774,18 @@
 
     function salvarConfigTelegram() {
       const token = document.getElementById("cfgTgToken").value.trim();
-      const chatId = document.getElementById("cfgTgChatId").value.trim();
+      const chatId = document.getElementById("cfgTgChatId").value.trim() || CANAL_PADRAO_ID;
       const autoSend = document.getElementById("cfgTgAutoSend").checked;
       localStorage.setItem(TG_CFG_KEY, JSON.stringify({ token, chatId, autoSend }));
       atualizarStatusPillTelegram();
       fecharConfigTelegram();
     }
 
-    async function descobrirChatId() {
-      const token = document.getElementById("cfgTgToken").value.trim();
-      if (!token) {
-        alert("Cole primeiro o Token do Bot (@BotFather).");
-        return;
-      }
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
-        const json = await res.json();
-        if (!json.ok) {
-          alert("Token inválido ou erro na API: " + (json.description || ""));
-          return;
-        }
-        const results = json.result || [];
-        if (results.length === 0) {
-          alert("Nenhuma mensagem recente encontrada.\n\nEnvie agora uma mensagem (ex: 'oi') no seu canal privado Cofre Pessoal (com o bot como administrador) ou envie /start direto para o bot, e clique em Buscar ID novamente.");
-          return;
-        }
-        // Pega o chat mais recente (channel_post ou message)
-        const ultimo = results[results.length - 1];
-        const chat = ultimo.channel_post?.chat || ultimo.message?.chat || ultimo.my_chat_member?.chat;
-        if (chat && chat.id) {
-          document.getElementById("cfgTgChatId").value = chat.id;
-          alert(`Chat encontrado!\nNome: ${chat.title || chat.first_name || "Privado"}\nID: ${chat.id}`);
-        } else {
-          alert("Atualização recebida, mas não foi possível ler o chat.id. Envie uma mensagem de texto simples no chat/canal.");
-        }
-      } catch (err) {
-        alert("Erro de rede ao consultar o Telegram: " + err.message);
-      }
-    }
-
     async function testarConexaoTelegram() {
       const token = document.getElementById("cfgTgToken").value.trim();
-      const chatId = document.getElementById("cfgTgChatId").value.trim();
-      if (!token || !chatId) {
-        alert("Preencha o Token e o Chat ID antes de testar.");
+      const chatId = document.getElementById("cfgTgChatId").value.trim() || CANAL_PADRAO_ID;
+      if (!token) {
+        alert("Cole primeiro o Token do Bot (@BotFather).");
         return;
       }
       try {
@@ -829,13 +794,14 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: chatId,
-            text: "✅ *SomNote Pessoal conectado com sucesso!*\nSuas notas, links do Catbox e arquivos serão enviados para cá.",
+            text: "✅ *SomNote conectado ao canal Cofre Pessoal!*",
             parse_mode: "Markdown"
           })
         });
         const json = await res.json();
         if (json.ok) {
-          alert("Sucesso! A mensagem de teste chegou no seu Telegram.");
+          salvarConfigTelegram();
+          alert("Sucesso! A mensagem chegou no canal Cofre Pessoal e a configuração foi salva.");
         } else {
           alert("Erro do Telegram: " + json.description);
         }
@@ -860,27 +826,25 @@
 
       const linksAnexos = (nota.anexos || [])
         .filter(a => a.origem === "link")
-        .map(a => `• [${a.nome}](${a.url})`)
+        .map(a => `• ${a.nome}: ${a.url}`)
         .join("\n");
 
-      let textoMsg = `📒 *${nota.pasta}*\n`;
-      textoMsg += `📌 *${nota.titulo}*\n`;
+      let textoMsg = `📒 ${nota.pasta}\n`;
+      textoMsg += `📌 ${nota.titulo}\n`;
       textoMsg += `🕒 ${nota.atualizado}\n`;
       if (nota.conteudo.trim()) {
         textoMsg += `\n${nota.conteudo.trim()}\n`;
       }
       if (linksAnexos) {
-        textoMsg += `\n🔗 *Links Anexados (Catbox/URL):*\n${linksAnexos}`;
+        textoMsg += `\n🔗 Links Anexados:\n${linksAnexos}`;
       }
 
-      // 1. Envia o texto principal e links
       const resMsg = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: cfg.chatId,
-          text: textoMsg.slice(0, 4090),
-          parse_mode: "Markdown"
+          text: textoMsg.slice(0, 4090)
         })
       });
       const jsonMsg = await resMsg.json();
@@ -888,7 +852,6 @@
         throw new Error(jsonMsg.description || "Erro ao enviar mensagem ao Telegram");
       }
 
-      // 2. Envia anexos locais (PDFs ou Imagens) como documento via sendDocument
       const anexosLocais = (nota.anexos || []).filter(a => a.origem === "local" && a.url);
       for (const att of anexosLocais) {
         const blob = dataUrlParaBlob(att.url);
@@ -912,7 +875,7 @@
         abrirConfigTelegram();
         return;
       }
-      salvarNota(false);
+      await salvarNota(false);
       const nota = todasNotas.find(n => n.id === notaAtualId);
       if (!nota) return;
 
@@ -921,7 +884,7 @@
       btn.disabled = true;
       try {
         await enviarParaTelegram(nota);
-        alert("Nota e anexos enviados para o Telegram!");
+        alert("Nota enviada para o canal Cofre Pessoal!");
       } catch (err) {
         alert("Erro ao enviar para o Telegram: " + err.message);
       } finally {
