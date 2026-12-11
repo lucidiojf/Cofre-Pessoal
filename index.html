@@ -483,6 +483,18 @@
       object-fit: cover;
     }
 
+    .thumb-pdf-tag {
+      background: #fee2e2;
+      color: #991b1b;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
     .feed-body {
       flex: 1;
       min-width: 0;
@@ -630,9 +642,12 @@
       flex: 1;
       background: #334155;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       overflow: auto;
+      padding: 12px;
+      gap: 12px;
     }
 
     .modal-body iframe {
@@ -642,10 +657,26 @@
       background: #fff;
     }
 
-    .modal-body img {
+    .modal-body img,
+    .modal-body canvas {
       max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+      height: auto;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+
+    .modal-fallback-box {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 18px;
+      border-radius: 8px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
     }
 
     @media (max-width: 768px) {
@@ -937,7 +968,6 @@
       }
     }
 
-    /* ENVIAR BACKUP .JSON DIRETO PARA O CANAL NO TELEGRAM */
     async function enviarBackupJsonParaTelegram() {
       const cfg = getTgConfig();
       if (!cfg.token || !cfg.chatId) return abrirConfigTelegram();
@@ -1013,7 +1043,8 @@
                   nome: nome,
                   legenda: legendaLimpa || "",
                   dataItem: dataTexto,
-                  url: url
+                  url: url,
+                  thumbDataUrl: ""
                 });
                 adicionados++;
               }
@@ -1027,7 +1058,8 @@
                 nome: "Mensagem do Bot",
                 legenda: textoBruto,
                 dataItem: dataTexto,
-                url: ""
+                url: "",
+                thumbDataUrl: ""
               });
               adicionados++;
             }
@@ -1169,19 +1201,18 @@
       return "link";
     }
 
-    /* GERAR MINIATURA DA 1ª PÁGINA DE PDF LOCAL VIA PDF.JS */
     async function gerarMiniaturaPdfLocal(dataUrl) {
       if (!window.pdfjsLib) return "";
       try {
         const pdf = await pdfjsLib.getDocument(dataUrl).promise;
         const page = await pdf.getPage(1);
-        const viewport = page.getViewport({ scale: 0.35 });
+        const viewport = page.getViewport({ scale: 0.4 });
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.floor(viewport.width));
         canvas.height = Math.max(1, Math.floor(viewport.height));
         const ctx = canvas.getContext("2d");
         await page.render({ canvasContext: ctx, viewport }).promise;
-        return canvas.toDataURL("image/jpeg", 0.72);
+        return canvas.toDataURL("image/jpeg", 0.75);
       } catch (e) {
         return "";
       }
@@ -1237,17 +1268,25 @@
         reader.onload = async e => {
           const dataUrl = e.target.result;
           const tipo = detectarTipo(file.name, file.type);
-          const thumbDataUrl = tipo === "pdf" ? await gerarMiniaturaPdfLocal(dataUrl) : "";
-          anexosAtuais.unshift({
+          const item = {
             origem: "local",
             tipo: tipo,
             nome: file.name,
             legenda: legenda,
             dataItem: hoje,
             url: dataUrl,
-            thumbDataUrl: thumbDataUrl
-          });
+            thumbDataUrl: ""
+          };
+          anexosAtuais.unshift(item);
           renderAnexos();
+
+          if (tipo === "pdf") {
+            const thumb = await gerarMiniaturaPdfLocal(dataUrl);
+            if (thumb) {
+              item.thumbDataUrl = thumb;
+              renderAnexos();
+            }
+          }
         };
         reader.readAsDataURL(file);
       });
@@ -1263,8 +1302,10 @@
       anexosAtuais.forEach((att, idx) => {
         let thumbHtml = "Sem prévia";
         if (att.tipo === "pdf" && att.thumbDataUrl) {
-          thumbHtml = `<img src="${att.thumbDataUrl}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
-        } else if (att.url && att.tipo !== "pdf") {
+          thumbHtml = `<img src="${att.thumbDataUrl}" alt="${att.nome}" onerror="this.parentElement.innerHTML='<div class=\\'thumb-pdf-tag\\'>PDF</div>'">`;
+        } else if (att.tipo === "pdf") {
+          thumbHtml = `<div class="thumb-pdf-tag">PDF</div>`;
+        } else if (att.url) {
           thumbHtml = `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
         }
 
@@ -1467,15 +1508,57 @@
       novaNota();
     }
 
-    function visualizarAnexo(idx) {
+    async function renderizarPdfNoModal(att, body) {
+      body.innerHTML = `<div class="modal-fallback-box"><strong>Carregando PDF...</strong></div>`;
+      if (att.origem === "local" && att.url && window.pdfjsLib) {
+        try {
+          const pdf = await pdfjsLib.getDocument(att.url).promise;
+          body.innerHTML = "";
+          const maxPaginas = Math.min(pdf.numPages, 10);
+          for (let p = 1; p <= maxPaginas; p++) {
+            const page = await pdf.getPage(p);
+            const viewport = page.getViewport({ scale: 1.15 });
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.floor(viewport.width));
+            canvas.height = Math.max(1, Math.floor(viewport.height));
+            const ctx = canvas.getContext("2d");
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            body.appendChild(canvas);
+          }
+          if (pdf.numPages > maxPaginas) {
+            const aviso = document.createElement("div");
+            aviso.className = "modal-fallback-box";
+            aviso.innerHTML = `<span>Exibindo as ${maxPaginas} primeiras páginas de ${pdf.numPages}.</span><a href="${att.url}" target="_blank" style="color:#1d4ed8; font-weight:700;">Abrir link completo ↗</a>`;
+            body.appendChild(aviso);
+          }
+          return;
+        } catch (e) {
+          // Cai para fallback abaixo
+        }
+      }
+
+      body.innerHTML = `
+        <div class="modal-fallback-box">
+          <strong>Este PDF não pode ser exibido direto dentro desta janela.</strong>
+          <span style="font-size:12px; color:#475569;">Use o botão abaixo para abrir o arquivo ou link completo.</span>
+          <a href="${att.url}" target="_blank" style="background:#2563eb; color:#fff; padding:9px 14px; border-radius:6px; text-decoration:none; font-weight:700;">Abrir link ↗</a>
+        </div>
+      `;
+    }
+
+    async function visualizarAnexo(idx) {
       const att = anexosAtuais[idx];
       if (!att || !att.url) return;
       document.getElementById("modalTitle").innerText = att.legenda ? `${att.legenda} (${att.nome})` : att.nome;
       document.getElementById("modalExternalLink").href = att.url;
-      document.getElementById("modalBody").innerHTML = att.tipo === "pdf"
-        ? `<iframe src="${att.url}"></iframe>`
-        : `<img src="${att.url}" alt="${att.nome}">`;
+      const body = document.getElementById("modalBody");
       document.getElementById("viewerModal").style.display = "flex";
+
+      if (att.tipo === "pdf") {
+        await renderizarPdfNoModal(att, body);
+      } else {
+        body.innerHTML = `<img src="${att.url}" alt="${att.nome}">`;
+      }
     }
 
     function fecharModal() {
