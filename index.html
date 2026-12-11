@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cofre Pessoal — Diário & SomNote</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --verde-topo: #4caf78;
@@ -107,6 +108,7 @@
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .btn-header {
@@ -129,7 +131,6 @@
       background: #fff;
     }
 
-    /* SIDEBAR */
     aside {
       width: 255px;
       background: var(--cinza-sidebar);
@@ -249,7 +250,6 @@
       cursor: pointer;
     }
 
-    /* ÁREA PRINCIPAL */
     main {
       flex: 1;
       display: flex;
@@ -661,7 +661,7 @@
         font-size: 16px;
       }
       .btn-header {
-        padding: 5px 7px;
+        padding: 5px 6px;
         font-size: 11px;
       }
       .search-box {
@@ -705,6 +705,7 @@
       <div class="logo">📒 Cofre Pessoal</div>
       <div class="header-actions">
         <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
+        <button class="btn-header" id="btnBackupTg" onclick="enviarBackupJsonParaTelegram()" title="Enviar backup .json para o canal Cofre Pessoal">📤 Backup TG</button>
         <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
         <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
         <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
@@ -828,6 +829,11 @@
     const TG_CFG_KEY = "SOMNOTE_TG_CONFIG_V2";
     const CANAL_PADRAO_ID = "-1005945399051";
 
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     const PASTAS_PADRAO = [
       "MY DOCS REMÉDIOS",
       "MY DOCS EXAMES",
@@ -931,6 +937,42 @@
       }
     }
 
+    /* ENVIAR BACKUP .JSON DIRETO PARA O CANAL NO TELEGRAM */
+    async function enviarBackupJsonParaTelegram() {
+      const cfg = getTgConfig();
+      if (!cfg.token || !cfg.chatId) return abrirConfigTelegram();
+
+      const btn = document.getElementById("btnBackupTg");
+      const textoOriginal = btn.innerText;
+      btn.innerText = "⏳ Enviando...";
+      btn.disabled = true;
+
+      try {
+        const dataStr = new Date().toISOString().slice(0, 10);
+        const nomeArquivo = `cofre_backup_${dataStr}.json`;
+        const blobJson = new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json;charset=utf-8" });
+
+        const formData = new FormData();
+        formData.append("chat_id", cfg.chatId);
+        formData.append("document", blobJson, nomeArquivo);
+        formData.append("caption", `🗄️ Backup JSON (${todasNotas.length} nota(s)) — ${dataStr}`);
+
+        const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, {
+          method: "POST",
+          body: formData
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.description || "Erro ao enviar backup");
+
+        alert(`Backup ${nomeArquivo} enviado para o canal Cofre Pessoal!`);
+      } catch (e) {
+        alert("Falha ao enviar backup para o Telegram: " + e.message);
+      } finally {
+        btn.innerText = textoOriginal;
+        btn.disabled = false;
+      }
+    }
+
     async function puxarMensagensDoBot() {
       const cfg = getTgConfig();
       if (!cfg.token) return abrirConfigTelegram();
@@ -1019,7 +1061,7 @@
       txt += `----------------------------------------\nITENS (${(nota.anexos || []).length}):\n`;
       (nota.anexos || []).forEach((a, i) => {
         txt += `${i + 1}. [${a.dataItem || nota.atualizado}] ${a.legenda || "(Sem legenda)"}\n`;
-        if (a.url) txt += `   Link: ${a.url}\n`;
+        if (a.url && a.origem === "link") txt += `   Link: ${a.url}\n`;
       });
       return txt;
     }
@@ -1127,6 +1169,24 @@
       return "link";
     }
 
+    /* GERAR MINIATURA DA 1ª PÁGINA DE PDF LOCAL VIA PDF.JS */
+    async function gerarMiniaturaPdfLocal(dataUrl) {
+      if (!window.pdfjsLib) return "";
+      try {
+        const pdf = await pdfjsLib.getDocument(dataUrl).promise;
+        const page = await pdf.getPage(1);
+        const viewport = page.getViewport({ scale: 0.35 });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.floor(viewport.width));
+        canvas.height = Math.max(1, Math.floor(viewport.height));
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        return canvas.toDataURL("image/jpeg", 0.72);
+      } catch (e) {
+        return "";
+      }
+    }
+
     function adicionarLinksComLegenda() {
       const rawLinks = document.getElementById("diarioLinksInput").value;
       const legenda = document.getElementById("diarioLegendaInput").value.trim();
@@ -1145,7 +1205,8 @@
           nome: "Registro",
           legenda: legenda,
           dataItem: hoje,
-          url: ""
+          url: "",
+          thumbDataUrl: ""
         });
       } else {
         urls.forEach((url, idx) => {
@@ -1157,7 +1218,8 @@
             nome: decodeURIComponent(nomePadrao),
             legenda: urls.length > 1 && legenda ? `${legenda} (${idx + 1})` : legenda,
             dataItem: hoje,
-            url: url
+            url: url,
+            thumbDataUrl: ""
           });
         });
       }
@@ -1172,14 +1234,18 @@
       const hoje = formatarDataCurta();
       Array.from(event.target.files).forEach(file => {
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onload = async e => {
+          const dataUrl = e.target.result;
+          const tipo = detectarTipo(file.name, file.type);
+          const thumbDataUrl = tipo === "pdf" ? await gerarMiniaturaPdfLocal(dataUrl) : "";
           anexosAtuais.unshift({
             origem: "local",
-            tipo: detectarTipo(file.name, file.type),
+            tipo: tipo,
             nome: file.name,
             legenda: legenda,
             dataItem: hoje,
-            url: e.target.result
+            url: dataUrl,
+            thumbDataUrl: thumbDataUrl
           });
           renderAnexos();
         };
@@ -1195,10 +1261,12 @@
       document.getElementById("feedCounter").innerText = `Exibindo ${anexosAtuais.length} de ${anexosAtuais.length} registro(s)`;
 
       anexosAtuais.forEach((att, idx) => {
-        const podeImagem = att.url && att.tipo !== "pdf";
-        const thumbHtml = podeImagem
-          ? `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`
-          : "Sem prévia";
+        let thumbHtml = "Sem prévia";
+        if (att.tipo === "pdf" && att.thumbDataUrl) {
+          thumbHtml = `<img src="${att.thumbDataUrl}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
+        } else if (att.url && att.tipo !== "pdf") {
+          thumbHtml = `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
+        }
 
         const legHtml = att.legenda
           ? `<div class="feed-legenda-text">${att.legenda}</div>`
