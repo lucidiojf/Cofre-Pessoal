@@ -902,7 +902,27 @@
       alert(json.ok ? "Backup enviado!" : "Erro: " + json.description);
     }
 
-   function exportarBackup() {
+ function isDentroTelegramWeb() {
+  return Boolean(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined)
+    || /telegram/i.test(navigator.userAgent)
+    || window.location.href.includes("tgWebAppData");
+}
+
+async function exportarBackup() {
+  if (isDentroTelegramWeb()) {
+    const usarTg = confirm(
+      "O Telegram Web bloqueia abrir o Explorador de Arquivos aqui.\n\n" +
+      "OK = Enviar Backup TG para o bot agora\n" +
+      "Cancelar = Abrir o Cofre no Chrome para baixar"
+    );
+    if (usarTg) {
+      await enviarBackupJsonParaTelegram();
+      return;
+    }
+    window.open("https://lucidiojf.github.io/Cofre-Pessoal/", "_blank", "noopener,noreferrer");
+    return;
+  }
+
   const jsonStr = JSON.stringify(todasNotas || [], null, 2);
   const blob = new Blob([jsonStr], { type: "application/octet-stream" });
   const nome = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
