@@ -1,473 +1,331 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cofre Pessoal — Diário com Pastas</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cofre Pessoal</title>
   <style>
     :root {
-      --verde-topo: #4caf78;
-      --verde-btn: #16a34a;
-      --azul-btn: #2563eb;
-      --telegram-btn: #24A1DE;
-      --vermelho-btn: #dc2626;
-      --cinza-fundo: #f1f5f9;
-      --cinza-borda: #cbd5e1;
-      --texto: #0f172a;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --ink: #17221b;
+      --muted: #5a6b60;
+      --primary: #1f9d55;
+      --primary-dark: #15733d;
+      --accent: #1d6fa5;
+      --danger: #c0392b;
+      --border: #d8e2dc;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-
+    * { box-sizing: border-box; }
     body {
-      background: var(--cinza-fundo);
-      color: var(--texto);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
     }
-
-    .hidden { display: none !important; }
-
-    /* LOGIN DIRETO NO PAINEL */
-    .login-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: #fff;
-      border: 1px solid var(--cinza-borda);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .login-card h2 { font-size: 18px; }
-    .login-card p { font-size: 13px; color: #475569; }
-    .login-status { font-size: 12px; color: #b91c1c; min-height: 16px; }
-
-    /* TOPO */
     header {
-      background: var(--verde-topo);
+      background: var(--primary);
       color: #fff;
-      padding: 8px 10px;
+      padding: 12px 16px;
       display: flex;
-      flex-direction: column;
-      gap: 7px;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
     }
-
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .logo { font-size: 16px; font-weight: 800; white-space: nowrap; }
-    .header-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-
-    .btn-header {
-      background: rgba(255,255,255,0.22);
-      border: none;
-      color: #fff;
-      padding: 5px 8px;
+    header h1 { margin: 0; font-size: 18px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      border: 0;
       border-radius: 6px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .btn-header:hover { background: rgba(255,255,255,0.35); }
-
-    .search-box { position: relative; width: 100%; display: flex; align-items: center; }
-    .search-box input {
-      width: 100%;
-      padding: 9px 34px 9px 34px;
-      border-radius: 10px;
-      border: none;
-      outline: none;
-      font-size: 14px;
-      background: #fff;
-      color: #000;
-    }
-    .search-box::before {
-      content: "🔍";
-      position: absolute;
-      left: 10px;
+      padding: 8px 12px;
       font-size: 13px;
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    .btn-clear-search {
-      position: absolute;
-      right: 8px;
-      background: transparent;
-      border: none;
-      color: #64748b;
-      font-size: 15px;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
-      padding: 2px 5px;
-      display: none;
-    }
-    .btn-clear-search.visible { display: block; }
-
-    .container {
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .folders-card, .composer-card, .entry-card, .empty-box {
-      background: #fff;
-      border: 1px solid var(--cinza-borda);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .folders-card { display: flex; flex-direction: column; gap: 7px; }
-    .folders-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #334155; }
-    .folders-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .folder-chip {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .folder-chip.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .folder-chip.trash { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
-    .folder-chip.trash.active { background: #dc2626; color: #fff; border-color: #dc2626; }
-
-    .chip-count { background: rgba(0,0,0,0.08); padding: 1px 6px; border-radius: 10px; font-size: 10px; }
-    .folder-chip.active .chip-count { background: rgba(255,255,255,0.25); }
-
-    .composer-card { display: flex; flex-direction: column; gap: 8px; }
-    .composer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .composer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
-
-    .tg-pill {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-weight: 700;
-      background: #fef3c7;
-      color: #92400e;
-      cursor: pointer;
-    }
-    .tg-pill.ok { background: #dcfce7; color: #166534; }
-
-    .form-select, .form-input, .form-textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 13px;
-      outline: none;
-      background: #fff;
-    }
-    .form-textarea { min-height: 58px; resize: vertical; }
-
-    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .btn {
-      border: none;
       color: #fff;
-      padding: 7px 11px;
-      border-radius: 6px;
+      background: var(--primary-dark);
+    }
+    button.secondary { background: var(--accent); }
+    button.danger { background: var(--danger); }
+    button.ghost { background: rgba(255,255,255,0.18); }
+    button.chip {
+      background: #e8efea;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      justify-content: center;
     }
-    .btn-save { background: var(--verde-btn); }
-    .btn-sync { background: #0f766e; }
-    .btn-tg { background: var(--telegram-btn); }
-    .btn-catbox { background: #334155; }
-    .btn-attach { background: #4f46e5; }
-    .btn-cancel { background: #64748b; }
-    .btn-danger { background: var(--vermelho-btn); }
-
-    .pending-list { display: flex; flex-direction: column; gap: 5px; }
-    .pending-item {
+    button.chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main { max-width: 1080px; margin: 16px auto; padding: 0 14px 40px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .search-input, select, input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .pastas { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .grid-form { display: grid; gap: 8px; margin-top: 10px; }
+    .btn-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .note-meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 5px 8px;
       font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-
-    .feed-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .feed-counter { font-size: 12px; font-weight: 700; color: #334155; }
-    .feed-list { display: flex; flex-direction: column; gap: 8px; }
-    .entry-card { display: flex; flex-direction: column; gap: 8px; }
-    .entry-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .folder-badge { background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 12px; }
-    .entry-date { font-size: 11px; font-weight: 700; color: #64748b; }
-    .entry-title { font-size: 14px; font-weight: 800; color: #0f172a; }
-    .entry-text { font-size: 13px; color: #334155; white-space: pre-wrap; line-height: 1.4; }
-
-    .att-list { display: flex; flex-direction: column; gap: 6px; }
-    .att-row { display: flex; align-items: center; gap: 10px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 8px; background: #f8fafc; }
-    .att-thumb {
-      width: 56px; height: 56px; border-radius: 6px; border: 1px solid #cbd5e1;
-      background: #e2e8f0; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0; font-size: 10px; font-weight: 800; color: #475569; cursor: pointer;
+    .badge {
+      background: #eef4ff;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
     }
-    .att-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-pdf { width: 100%; height: 100%; background: #fee2e2; color: #991b1b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
-    .att-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .att-caption { font-size: 13px; font-weight: 700; color: #0f172a; word-break: break-word; }
-    .att-links { display: flex; gap: 10px; font-size: 12px; }
-    .link-btn { color: #1d4ed8; font-weight: 700; text-decoration: none; cursor: pointer; }
-
-    .entry-actions { display: flex; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 6px; font-size: 12px; font-weight: 700; }
-    .act-edit { color: #2563eb; cursor: pointer; }
-    .act-send { color: #0f766e; cursor: pointer; }
-    .act-del { color: #dc2626; cursor: pointer; }
-    .act-restore { color: #16a34a; cursor: pointer; }
-    .empty-box { text-align: center; color: #64748b; font-size: 13px; padding: 20px; border-style: dashed; }
-
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px; }
-    .modal-box { background: #fff; width: 95vw; height: 90vh; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; }
-    .config-box { background: #fff; width: 100%; max-width: 430px; border-radius: 8px; overflow: hidden; }
-    .modal-top { padding: 10px 14px; background: #1e293b; color: #fff; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; }
-    .modal-body { flex: 1; background: #334155; display: flex; flex-direction: column; align-items: center; overflow: auto; padding: 12px; gap: 10px; }
-    .modal-body img, .modal-body canvas { max-width: 100%; height: auto; background: #fff; }
-    .config-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
-    .config-body label { font-weight: 700; color: #334155; display: block; margin-bottom: 3px; }
-    .modal-fallback { background: #fff; color: #0f172a; padding: 16px; border-radius: 8px; text-align: center; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+    .note-title { font-size: 16px; font-weight: 700; margin: 4px 0; }
+    .note-body { white-space: pre-wrap; font-size: 14px; color: #2b3a30; margin: 6px 0; }
+    .note-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      gap: 10px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <!-- TELA DE LOGIN -->
-  <div id="loginView" class="login-wrap">
-    <div class="login-card">
-      <h2>🔐 Cofre Pessoal</h2>
-      <p>Digite a senha cadastrada em <strong>SENHA_COFRE</strong> e escolha por quanto tempo manter a sessão.</p>
-      <input type="password" id="loginSenhaInput" class="form-input" placeholder="Senha do cofre" onkeydown="if(event.key==='Enter') fazerLoginCofre()">
-      <select id="loginValidadeSelect" class="form-select">
-        <option value="1">Diariamente (1 dia)</option>
-        <option value="7">1 semana (7 dias)</option>
-        <option value="14">2 semanas (14 dias)</option>
-        <option value="30">1 mês (30 dias)</option>
-      </select>
-      <button type="button" class="btn btn-save" id="btnLoginCofre" onclick="fazerLoginCofre()">Entrar no Cofre</button>
-      <div id="loginStatus" class="login-status"></div>
+  <header>
+    <h1>Cofre Pessoal</h1>
+    <div class="top-actions">
+      <button class="ghost" type="button" onclick="abrirModalBot()">Bot</button>
+      <button class="ghost" type="button" onclick="enviarBackupJsonParaTelegram()">Backup TG</button>
+      <button class="ghost" type="button" onclick="exportarBackup()">Backup</button>
+      <button class="ghost" type="button" onclick="document.getElementById('inputRestaurar').click()">Restaurar</button>
+      <button class="danger" type="button" onclick="sairCofre()">Sair</button>
     </div>
-  </div>
+  </header>
 
-  <!-- APLICAÇÃO -->
-  <div id="appView" class="hidden">
-    <header>
-      <div class="top-row">
-        <div class="logo">📒 Cofre Pessoal</div>
-        <div class="header-actions">
-          <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
-          <button class="btn-header" id="btnBackupTg" onclick="enviarBackupJsonParaTelegram()">📤 Backup TG</button>
-          <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
-          <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
-          <button class="btn-header" onclick="sairCofre()">🚪 Sair</button>
-          <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
-        </div>
-      </div>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Buscar exame, remédio, legenda, pasta ou link..." oninput="aoDigitarBusca()">
-        <button type="button" id="btnClearSearch" class="btn-clear-search" onclick="limparBusca()">✕</button>
-      </div>
-    </header>
+  <input id="inputRestaurar" type="file" accept=".json,application/json" class="hidden" onchange="restaurarBackupArquivo(event)" />
 
-    <div class="container">
-      <div class="folders-card">
-        <div class="folders-header">
-          <span>Pastas</span>
-          <span id="totalResumo">0 nota(s)</span>
-        </div>
-        <div class="folders-grid" id="foldersBar"></div>
-      </div>
-
-      <div class="composer-card">
-        <div class="composer-top">
-          <span class="composer-title" id="composerModeLabel">➕ Novo registro</span>
-          <span class="tg-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Configurar</span>
-        </div>
-
-        <select id="notaPasta" class="form-select">
-          <option value="MY DOCS REMÉDIOS">📁 MY DOCS REMÉDIOS</option>
-          <option value="MY DOCS EXAMES">📁 MY DOCS EXAMES</option>
-          <option value="MY DOCS PESSOAIS">📁 MY DOCS PESSOAIS</option>
-          <option value="MY DOCS BOLETOS, CONTRATOS, ETC">📁 MY DOCS BOLETOS, CONTRATOS, ETC</option>
+  <main>
+    <section id="loginPanel" class="panel">
+      <h2 style="margin:0 0 8px;font-size:17px;">Entrar no Cofre</h2>
+      <div class="grid-form">
+        <input id="loginSenha" type="password" placeholder="Senha do cofre (SENHA_COFRE)" autocomplete="current-password" />
+        <select id="loginDias">
+          <option value="1">Sessão: 1 dia</option>
+          <option value="7">Sessão: 7 dias</option>
+          <option value="14">Sessão: 14 dias</option>
+          <option value="30" selected>Sessão: 30 dias</option>
         </select>
+        <button type="button" onclick="fazerLoginCofre()">Entrar</button>
+      </div>
+    </section>
 
-        <input type="text" id="notaTitulo" class="form-input" placeholder="Título (ex: Exames 16/12/2026, Prednisolona...)">
-        <textarea id="diarioLinksInput" class="form-textarea" placeholder="Cole 1 ou vários links (Catbox, fotos, PDFs — um por linha)"></textarea>
-        <input type="text" id="diarioLegendaInput" class="form-input" placeholder="Legenda para o link ou anexo (ex: Preparo Colonoscopia)">
-        <textarea id="notaConteudo" class="form-textarea" placeholder="Anotações extras (opcional)..."></textarea>
-
-        <div class="pending-list" id="pendingAttachments"></div>
-
-        <div class="toolbar-actions">
-          <button type="button" class="btn btn-save" id="btnSave" onclick="salvarRegistro(true)">💾 Salvar</button>
-          <button type="button" class="btn btn-sync" id="btnSyncPlanilha" onclick="sincronizarComPlanilha(true)">☁️ Sync Planilha</button>
-          <button type="button" class="btn btn-sync" id="btnPullBot" onclick="puxarMensagensDoBot()">🔄 Ler Bot</button>
-          <button type="button" class="btn btn-catbox" onclick="abrirCatbox()">📤 Catbox</button>
-          <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
-          <button type="button" class="btn btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo</button>
-          <button type="button" class="btn btn-cancel" id="btnCancelEdit" onclick="limparFormulario()" style="display:none;">Cancelar</button>
+    <section id="appPanel" class="hidden">
+      <div class="panel">
+        <input id="buscaInput" class="search-input" type="search" placeholder="Buscar exame, remédio, legenda, pasta ou link..." oninput="renderNotas()" />
+        <div class="row" style="margin-top:10px;">
+          <div id="pastasBar" class="pastas"></div>
+          <div id="contadorTotal" class="muted">0 nota(s)</div>
         </div>
       </div>
 
-      <div class="feed-header">
-        <span class="feed-counter" id="feedCounter">Exibindo 0 de 0 registro(s)</span>
-        <button type="button" class="btn btn-danger" id="btnEmptyTrash" onclick="esvaziarLixeira()" style="display:none; padding:4px 9px; font-size:11px;">Limpar Lixeira</button>
+      <div class="panel">
+        <div class="row">
+          <strong id="formTitulo">+ Novo registro</strong>
+          <span id="statusBotBadge" class="badge">Bot: Configurar</span>
+        </div>
+        <div class="grid-form">
+          <select id="campoPasta">
+            <option value="MY DOCS REMÉDIOS">MY DOCS REMÉDIOS</option>
+            <option value="EXAMES">EXAMES</option>
+            <option value="PESSOAIS">PESSOAIS</option>
+            <option value="BOLETOS, CONTRATOS, ETC">BOLETOS, CONTRATOS, ETC</option>
+          </select>
+          <input id="campoTitulo" type="text" placeholder="Título (ex: Exames 16/12/2026, Prednisolona...)" />
+          <textarea id="campoLinks" placeholder="Cole 1 ou vários links (Catbox, fotos, PDFs — um por linha)"></textarea>
+          <input id="campoLegenda" type="text" placeholder="Legenda para o link ou anexo (ex: Preparo Colonoscopia)" />
+          <textarea id="campoNotas" placeholder="Anotações extras (opcional)..."></textarea>
+        </div>
+        <div class="btn-bar">
+          <button type="button" onclick="salvarRegistro()">Salvar</button>
+          <button class="secondary" type="button" onclick="sincronizarComPlanilha(false)">Sync Planilha</button>
+          <button class="secondary" type="button" onclick="lerBotAtualizacoes()">Ler Bot</button>
+          <button class="ghost" style="color:var(--ink);border:1px solid var(--border);" type="button" onclick="limparFormulario()">Limpar</button>
+        </div>
       </div>
-      <div class="feed-list" id="feedList"></div>
-    </div>
-  </div>
 
-  <!-- MODAL VISUALIZADOR -->
-  <div class="modal-overlay" id="viewerModal" onclick="fecharModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-top">
-        <span id="modalTitle" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Visualizador</span>
-        <div style="display:flex; gap:10px; align-items:center; flex-shrink:0;">
-          <a id="modalExternalLink" href="#" target="_blank" style="color:#86efac; font-weight:700; text-decoration:none;">Abrir link ↗</a>
-          <button onclick="fecharModal()" class="btn btn-danger" style="padding:4px 10px;">✕</button>
-        </div>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
+      <div id="listaNotas"></div>
+    </section>
+  </main>
 
-  <!-- MODAL CONFIGURAÇÃO DO BOT -->
-  <div class="modal-overlay" id="tgConfigModal" onclick="fecharConfigTelegram()">
-    <div class="config-box" onclick="event.stopPropagation()">
-      <div class="modal-top">
-        <span style="font-weight:700;">✈️ Bot & Destino Telegram</span>
-        <button onclick="fecharConfigTelegram()" class="btn btn-danger" style="padding:3px 9px;">✕</button>
-      </div>
-      <div class="config-body">
-        <div>
-          <label>Token do Bot (@BotFather):</label>
-          <input type="password" id="cfgTgToken" class="form-input" placeholder="Cole o token do @CofrePessoal_bot">
-        </div>
-        <div>
-          <label>ID do Chat / Canal de destino:</label>
-          <input type="text" id="cfgTgChatId" class="form-input" value="8696819822">
-        </div>
-        <label style="display:flex; align-items:center; gap:8px; font-weight:600;">
-          <input type="checkbox" id="cfgTgAutoSend" checked>
-          Enviar ao Telegram automaticamente ao salvar
-        </label>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
-          <button type="button" class="btn btn-tg" onclick="testarConexaoTelegram()">🧪 Testar</button>
-          <button type="button" class="btn btn-save" onclick="salvarConfigTelegram()">💾 Salvar</button>
-        </div>
+  <div id="modalBot" class="modal-backdrop" onclick="if(event.target===this)fecharModalBot()">
+    <div class="modal">
+      <h3 style="margin:0;">Configurar Bot Telegram</h3>
+      <input id="botTokenInput" type="password" placeholder="Token do bot (BotFather)" />
+      <input id="botChatIdInput" type="text" placeholder="Chat ID (ex: 8696819822)" />
+      <div class="btn-bar">
+        <button type="button" onclick="salvarConfigBot()">Salvar</button>
+        <button class="secondary" type="button" onclick="testarBot()">Testar</button>
+        <button class="ghost" style="color:var(--ink);border:1px solid var(--border);" type="button" onclick="fecharModalBot()">Fechar</button>
       </div>
     </div>
   </div>
 
   <script>
-    // COLE AQUI A URL /exec DO COFRE PESSOAL (a mesma do ping cofre_online)
-    const API_URL = "https://script.google.com/macros/s/AKfycbzY8VITQlPgpWGlJMBBX9SJ9t9ks5nLC_kS3JT_PZnqLJHXU487VcDLAt-duO2JCL_u/exec";
-
-    const SESSAO_KEY = "cofre_sessao_v1";
-    const STORAGE_KEY = "SOMNOTE_DIARIO_MISTO_V2";
-    const TG_CFG_KEY = "SOMNOTE_TG_CONFIG_V2";
-    const CHAT_PADRAO_ID = "8696819822";
-
-    const PASTAS = [
-      "MY DOCS REMÉDIOS",
-      "MY DOCS EXAMES",
-      "MY DOCS PESSOAIS",
-      "MY DOCS BOLETOS, CONTRATOS, ETC"
-    ];
-
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
+    const API_URL = "COLE_AQUI_A_URL_EXEC_DO_COFRE";
+    const SESS_KEYS = ["cofre_sessao_v1", "sessao_cofre", "cofre_sessao"];
+    const BOT_CFG_KEY = "cofre_bot_cfg_v1";
+    const NOTAS_LOCAL_KEY = "cofre_notas_local_v1";
 
     let todasNotas = [];
-    let pastaAtiva = "TODAS";
+    let pastaAtiva = "Todas";
     let editandoId = null;
-    let anexosPendentes = [];
 
-    function lerSessao() {
+    function formatarDataBr(d = new Date()) {
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function obterSessaoCofreLocal_() {
+      for (const k of SESS_KEYS) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const obj = JSON.parse(raw);
+          const sess = obj && obj.session ? obj.session : obj;
+          if (sess && sess.uid && sess.token) {
+            return { uid: String(sess.uid), token: String(sess.token), expiresAt: Number(sess.expiresAt || sess.expires_at || 0) };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function salvarSessaoCofreLocal_(sess) {
+      const payload = JSON.stringify({
+        uid: String(sess.uid || "cofre_web"),
+        token: String(sess.token || ""),
+        expiresAt: Number(sess.expiresAt || 0)
+      });
+      localStorage.setItem("cofre_sessao_v1", payload);
+    }
+
+    function limparSessaoCofreLocal_() {
+      for (const k of SESS_KEYS) localStorage.removeItem(k);
+    }
+
+    function lerConfigBot() {
       try {
-        const s = JSON.parse(localStorage.getItem(SESSAO_KEY));
-        if (!s || !s.token || Date.now() > Number(s.expires_at || s.expiresAt || 0)) {
-          localStorage.removeItem(SESSAO_KEY);
-          return null;
-        }
-        return { uid: String(s.uid || "cofre_web"), token: String(s.token), expiresAt: Number(s.expires_at || s.expiresAt) };
+        return JSON.parse(localStorage.getItem(BOT_CFG_KEY) || "{}") || {};
       } catch (e) {
-        return null;
+        return {};
       }
     }
 
-    function salvarSessao(sess) {
-      localStorage.setItem(SESSAO_KEY, JSON.stringify({
-        uid: sess.uid || "cofre_web",
-        token: sess.token,
-        expires_at: Number(sess.expiresAt || sess.expires_at || 0)
-      }));
+    function atualizarBadgeBot() {
+      const cfg = lerConfigBot();
+      const el = document.getElementById("statusBotBadge");
+      if (!el) return;
+      if (cfg.token && cfg.chatId) {
+        el.textContent = "Bot Conectado";
+        el.style.background = "#e6f6ec";
+        el.style.color = "#15733d";
+      } else {
+        el.textContent = "Bot: Configurar";
+        el.style.background = "#eef4ff";
+        el.style.color = "#1d6fa5";
+      }
     }
 
-    function sairCofre() {
-      localStorage.removeItem(SESSAO_KEY);
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
-      document.getElementById("loginStatus").innerText = "Sessão encerrada.";
+    function abrirModalBot() {
+      const cfg = lerConfigBot();
+      document.getElementById("botTokenInput").value = cfg.token || "";
+      document.getElementById("botChatIdInput").value = cfg.chatId || "";
+      document.getElementById("modalBot").classList.add("open");
+    }
+
+    function fecharModalBot() {
+      document.getElementById("modalBot").classList.remove("open");
+    }
+
+    function salvarConfigBot() {
+      const token = document.getElementById("botTokenInput").value.trim();
+      const chatId = document.getElementById("botChatIdInput").value.trim();
+      localStorage.setItem(BOT_CFG_KEY, JSON.stringify({ token, chatId }));
+      atualizarBadgeBot();
+      fecharModalBot();
+    }
+
+    async function testarBot() {
+      const cfg = lerConfigBot();
+      if (!cfg.token || !cfg.chatId) return alert("Preencha token e chat_id.");
+      try {
+        const r = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: cfg.chatId, text: "Cofre Pessoal: teste de conexão OK." })
+        });
+        const j = await r.json();
+        alert(j.ok ? "Mensagem de teste enviada." : "Falha no teste: " + (j.description || r.status));
+      } catch (e) {
+        alert("Erro ao testar bot: " + e.message);
+      }
+    }
+
+    function persistirNotasLocal() {
+      localStorage.setItem(NOTAS_LOCAL_KEY, JSON.stringify(todasNotas));
     }
 
     async function fazerLoginCofre() {
-      const senha = document.getElementById("loginSenhaInput").value.trim();
-      const dias = Number(document.getElementById("loginValidadeSelect").value || 1);
-      const statusEl = document.getElementById("loginStatus");
-      if (!senha) {
-        statusEl.innerText = "Digite a senha.";
-        return;
-      }
-      if (!API_URL || API_URL.includes("COLE_AQUI")) {
-        statusEl.innerText = "Configure o API_URL no index.html.";
-        return;
-      }
-      const btn = document.getElementById("btnLoginCofre");
-      btn.disabled = true;
-      statusEl.innerText = "Validando...";
+      const senha = document.getElementById("loginSenha").value.trim();
+      const dias = Number(document.getElementById("loginDias").value || 30);
+      if (!senha) return alert("Digite a senha.");
+      if (!API_URL || API_URL.startsWith("COLE_AQUI")) return alert("Configure API_URL no index.html.");
+
       try {
         const resp = await fetch(API_URL, {
           method: "POST",
@@ -475,520 +333,359 @@
           body: JSON.stringify({ action: "login", senha, dias, uid: "cofre_web" })
         });
         const data = await resp.json();
-        if (!data.ok || !data.session) {
-          statusEl.innerText = data.error || "Senha incorreta.";
-          return;
+        if (!data || !data.ok || !data.session) {
+          return alert("Falha no login: " + ((data && data.error) || resp.status));
         }
-        salvarSessao(data.session);
-        document.getElementById("loginSenhaInput").value = "";
-        statusEl.innerText = "";
-        await iniciarApp();
-      } catch (e) {
-        statusEl.innerText = "Falha ao conectar no GAS.";
-      } finally {
-        btn.disabled = false;
+        salvarSessaoCofreLocal_(data.session);
+        document.getElementById("loginSenha").value = "";
+        mostrarApp();
+        await carregarDaPlanilha();
+      } catch (err) {
+        alert("Erro no login: " + err.message);
       }
     }
 
-    async function sincronizarComPlanilha(silencioso = false) {
-  const lista = Array.isArray(todasNotas) ? todasNotas : [];
-  if (lista.length === 0 && !silencioso) {
-    const ok = confirm("Não há registos carregados. Deseja mesmo limpar a aba Arquivos?");
-    if (!ok) return;
-  }
-
-  const sess = lerSessaoCofre_();
-  if (!sess || !sess.uid || !sess.token) {
-    if (!silencioso) alert("Sessão em falta. Entre novamente no Cofre.");
-    return;
-  }
-
-  try {
-    const resp = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "sync",
-        uid: sess.uid,
-        token: sess.token,
-        items: lista
-      })
-    });
-
-    const texto = await resp.text();
-    let data = null;
-    try {
-      data = JSON.parse(texto);
-    } catch (e) {
-      throw new Error("Resposta inválida do GAS: " + texto.slice(0, 120));
+    function sairCofre() {
+      limparSessaoCofreLocal_();
+      document.getElementById("appPanel").classList.add("hidden");
+      document.getElementById("loginPanel").classList.remove("hidden");
     }
 
-    if (!resp.ok || !data || !data.ok) {
-      throw new Error((data && data.error) || ("HTTP " + resp.status));
+    function mostrarApp() {
+      document.getElementById("loginPanel").classList.add("hidden");
+      document.getElementById("appPanel").classList.remove("hidden");
+      atualizarBadgeBot();
     }
-
-    if (!silencioso) {
-      alert(`Sincronizado: ${data.total ?? lista.length} registo(s) em ${data.sheet || "Arquivos"}.`);
-    }
-  } catch (err) {
-    console.error("Erro Sync Planilha:", err);
-    if (!silencioso) {
-      alert("Falha no Sync Planilha: " + (err && err.message ? err.message : err));
-    }
-  }
-}
 
     async function carregarDaPlanilha() {
-      const sess = lerSessao();
-      if (!sess || !API_URL || API_URL.includes("COLE_AQUI")) return;
+      const sess = obterSessaoCofreLocal_();
+      if (!sess) return;
       try {
         const url = `${API_URL}?action=list&uid=${encodeURIComponent(sess.uid)}&token=${encodeURIComponent(sess.token)}`;
         const resp = await fetch(url);
         const data = await resp.json();
-        if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
+        if (data && data.ok && Array.isArray(data.items)) {
           todasNotas = data.items;
-          persistirNoNavegador();
+          persistirNotasLocal();
+          renderNotas();
         }
-      } catch (e) {}
-    }
-
-    async function iniciarApp() {
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      carregarDoNavegador();
-      await carregarDaPlanilha();
-      atualizarStatusPillTelegram();
-      renderizarTudo();
-    }
-
-    window.onload = async () => {
-      if (lerSessao()) {
-        await iniciarApp();
-      }
-    };
-
-    function abrirCatbox() { window.open("https://catbox.moe/#", "_blank", "noopener,noreferrer"); }
-
-    function carregarDoNavegador() {
-      try { todasNotas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { todasNotas = []; }
-    }
-
-    function persistirNoNavegador() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todasNotas)); } catch (e) {}
-    }
-
-    function formatarDataCurta() {
-      const d = new Date();
-      const p = n => String(n).padStart(2, "0");
-      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
-    }
-
-    function formatarDataHora() {
-      const d = new Date();
-      const p = n => String(n).padStart(2, "0");
-      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
-    }
-
-    function detectarTipo(urlOuNome, mime = "") {
-      const s = (urlOuNome + " " + mime).toLowerCase();
-      if (s.includes(".pdf") || s.includes("application/pdf")) return "pdf";
-      if (/\.(png|jpe?g|gif|webp|bmp|svg)(\?|$)/.test(s) || mime.startsWith("image/")) return "imagem";
-      return "link";
-    }
-
-    function aoDigitarBusca() {
-      const val = document.getElementById("searchInput").value;
-      document.getElementById("btnClearSearch").classList.toggle("visible", val.length > 0);
-      renderFeed();
-    }
-
-    function limparBusca() {
-      const inp = document.getElementById("searchInput");
-      inp.value = "";
-      document.getElementById("btnClearSearch").classList.remove("visible");
-      inp.focus();
-      renderFeed();
-    }
-
-    function selecionarPasta(nomePasta) {
-      pastaAtiva = nomePasta;
-      if (PASTAS.includes(nomePasta)) document.getElementById("notaPasta").value = nomePasta;
-      renderizarTudo();
-    }
-
-    function renderizarTudo() { renderPastas(); renderPendentes(); renderFeed(); }
-
-    function renderPastas() {
-      const bar = document.getElementById("foldersBar");
-      bar.innerHTML = "";
-      const ativas = todasNotas.filter(n => n.status !== "LIXEIRA");
-      const lixo = todasNotas.filter(n => n.status === "LIXEIRA");
-      document.getElementById("totalResumo").innerText = `${ativas.length} nota(s)`;
-
-      const criarChip = (label, valor, qtd, isTrash = false) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "folder-chip" + (isTrash ? " trash" : "") + (pastaAtiva === valor ? " active" : "");
-        btn.innerHTML = `${label} <span class="chip-count">${qtd}</span>`;
-        btn.onclick = () => selecionarPasta(valor);
-        return btn;
-      };
-
-      bar.appendChild(criarChip("📚 Todas", "TODAS", ativas.length));
-      PASTAS.forEach(p => {
-        bar.appendChild(criarChip(`📁 ${p.replace("MY DOCS ", "")}`, p, ativas.filter(n => n.pasta === p).length));
-      });
-      bar.appendChild(criarChip("🗑️ Lixeira", "LIXEIRA", lixo.length, true));
-    }
-
-    async function gerarMiniaturaPdfLocal(dataUrl) {
-      if (!window.pdfjsLib) return "";
-      try {
-        const pdf = await pdfjsLib.getDocument(dataUrl).promise;
-        const page = await pdf.getPage(1);
-        const viewport = page.getViewport({ scale: 0.4 });
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.floor(viewport.width));
-        canvas.height = Math.max(1, Math.floor(viewport.height));
-        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-        return canvas.toDataURL("image/jpeg", 0.75);
-      } catch (e) { return ""; }
-    }
-
-    function adicionarArquivosLocais(event) {
-      const legenda = document.getElementById("diarioLegendaInput").value.trim();
-      const hoje = formatarDataCurta();
-      Array.from(event.target.files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = async e => {
-          const dataUrl = e.target.result;
-          const tipo = detectarTipo(file.name, file.type);
-          const item = { origem: "local", tipo, nome: file.name, legenda: legenda || file.name, dataItem: hoje, url: dataUrl, thumbDataUrl: "" };
-          anexosPendentes.push(item);
-          renderPendentes();
-          if (tipo === "pdf") {
-            const thumb = await gerarMiniaturaPdfLocal(dataUrl);
-            if (thumb) { item.thumbDataUrl = thumb; renderPendentes(); }
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-      event.target.value = "";
-    }
-
-    function renderPendentes() {
-      const box = document.getElementById("pendingAttachments");
-      box.innerHTML = "";
-      anexosPendentes.forEach((att, idx) => {
-        const div = document.createElement("div");
-        div.className = "pending-item";
-        div.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📎 ${att.legenda || att.nome}</span><button type="button" onclick="removerPendente(${idx})" style="background:none;border:none;color:#dc2626;font-weight:800;cursor:pointer;">✕</button>`;
-        box.appendChild(div);
-      });
-    }
-
-    function removerPendente(idx) { anexosPendentes.splice(idx, 1); renderPendentes(); }
-
-    function limparFormulario() {
-      editandoId = null;
-      anexosPendentes = [];
-      document.getElementById("composerModeLabel").innerText = "➕ Novo registro";
-      document.getElementById("notaTitulo").value = "";
-      document.getElementById("diarioLinksInput").value = "";
-      document.getElementById("diarioLegendaInput").value = "";
-      document.getElementById("notaConteudo").value = "";
-      document.getElementById("btnCancelEdit").style.display = "none";
-      renderPendentes();
-    }
-
-    async function salvarRegistro(enviarAuto = true) {
-      const pasta = document.getElementById("notaPasta").value;
-      const tituloInput = document.getElementById("notaTitulo").value.trim();
-      const rawLinks = document.getElementById("diarioLinksInput").value;
-      const legenda = document.getElementById("diarioLegendaInput").value.trim();
-      const conteudo = document.getElementById("notaConteudo").value.trim();
-      const urls = rawLinks.split(/\r?\n/).map(u => u.trim()).filter(Boolean);
-      const hoje = formatarDataCurta();
-      const agora = formatarDataHora();
-
-      const novosAnexos = [...anexosPendentes];
-      urls.forEach((url, idx) => {
-        const partes = url.split("?")[0].split("/");
-        const nomePadrao = decodeURIComponent(partes[partes.length - 1] || `Link_${idx + 1}`);
-        novosAnexos.push({ origem: "link", tipo: detectarTipo(url), nome: nomePadrao, legenda: urls.length > 1 && legenda ? `${legenda} (${idx + 1})` : (legenda || nomePadrao), dataItem: hoje, url, thumbDataUrl: "" });
-      });
-
-      if (!tituloInput && !conteudo && novosAnexos.length === 0 && !legenda) {
-        return alert("Preencha pelo menos um título, link, legenda ou arquivo.");
-      }
-
-      const titulo = tituloInput || legenda || "Sem título";
-      let notaSalva;
-      if (editandoId) {
-        const idx = todasNotas.findIndex(n => n.id === editandoId);
-        if (idx !== -1) {
-          todasNotas[idx] = { ...todasNotas[idx], pasta, titulo, conteudo, atualizado: agora, anexos: novosAnexos };
-          notaSalva = todasNotas[idx];
-        }
-      } else {
-        notaSalva = { id: "NOTA_" + Date.now(), pasta, titulo, conteudo, criado: agora, atualizado: agora, anexos: novosAnexos, status: "ATIVA" };
-        todasNotas.unshift(notaSalva);
-      }
-
-      persistirNoNavegador();
-      if (pastaAtiva === "LIXEIRA") pastaAtiva = pasta;
-      limparFormulario();
-      renderizarTudo();
-      await sincronizarComPlanilha(false);
-
-      const cfg = getTgConfig();
-      if (enviarAuto && cfg.autoSend && cfg.token && cfg.chatId && notaSalva) {
-        const btn = document.getElementById("btnSave");
-        btn.innerText = "⏳ Enviando...";
-        btn.disabled = true;
-        try { await enviarParaTelegram(notaSalva); } catch (e) { alert("Salvo, mas erro no Telegram: " + e.message); }
-        finally { btn.innerText = "💾 Salvar"; btn.disabled = false; }
+      } catch (e) {
+        console.warn("Falha ao carregar planilha:", e);
       }
     }
 
-    function editarNota(id) {
-      const nota = todasNotas.find(n => n.id === id);
-      if (!nota) return;
-      editandoId = nota.id;
-      anexosPendentes = JSON.parse(JSON.stringify(nota.anexos || []));
-      document.getElementById("composerModeLabel").innerText = "✏️ Editando registro";
-      document.getElementById("notaPasta").value = nota.pasta || PASTAS[0];
-      document.getElementById("notaTitulo").value = nota.titulo || "";
-      document.getElementById("notaConteudo").value = nota.conteudo || "";
-      document.getElementById("diarioLinksInput").value = "";
-      document.getElementById("diarioLegendaInput").value = "";
-      document.getElementById("btnCancelEdit").style.display = "inline-flex";
-      renderPendentes();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    async function sincronizarComPlanilha(silencioso = false) {
+      const lista = Array.isArray(todasNotas) ? todasNotas : [];
+      if (lista.length === 0 && !silencioso) {
+        const ok = confirm("Não há registros carregados. Deseja mesmo limpar a aba Arquivos?");
+        if (!ok) return;
+      }
 
-    async function moverParaLixeira(id) {
-      if (!confirm("Mover este registro para a lixeira?")) return;
-      const idx = todasNotas.findIndex(n => n.id === id);
-      if (idx !== -1) { todasNotas[idx].status = "LIXEIRA"; persistirNoNavegador(); renderizarTudo(); await sincronizarComPlanilha(false); }
-    }
-
-    async function restaurarNota(id) {
-      const idx = todasNotas.findIndex(n => n.id === id);
-      if (idx !== -1) { todasNotas[idx].status = "ATIVA"; persistirNoNavegador(); renderizarTudo(); await sincronizarComPlanilha(false); }
-    }
-
-    async function esvaziarLixeira() {
-      if (!confirm("Excluir permanentemente todos os itens da lixeira?")) return;
-      todasNotas = todasNotas.filter(n => n.status !== "LIXEIRA");
-      persistirNoNavegador();
-      renderizarTudo();
-      await sincronizarComPlanilha(false);
-    }
-
-    function renderFeed() {
-      const termo = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = document.getElementById("feedList");
-      const btnEmpty = document.getElementById("btnEmptyTrash");
-      list.innerHTML = "";
-
-      const naLixeira = pastaAtiva === "LIXEIRA";
-      btnEmpty.style.display = naLixeira ? "inline-flex" : "none";
-
-      let base = naLixeira ? todasNotas.filter(n => n.status === "LIXEIRA") : todasNotas.filter(n => n.status !== "LIXEIRA");
-      if (!termo && !naLixeira && pastaAtiva !== "TODAS") base = base.filter(n => n.pasta === pastaAtiva);
-
-      const filtradas = termo
-        ? base.filter(n => {
-            const itensTxt = (n.anexos || []).map(a => `${a.nome} ${a.legenda || ""} ${a.url || ""}`).join(" ");
-            return `${n.pasta} ${n.titulo} ${n.conteudo} ${n.criado} ${itensTxt}`.toLowerCase().includes(termo);
-          })
-        : base;
-
-      const totalBase = naLixeira ? todasNotas.filter(n => n.status === "LIXEIRA").length : todasNotas.filter(n => n.status !== "LIXEIRA").length;
-      document.getElementById("feedCounter").innerText = termo ? `Busca: ${filtradas.length} de ${totalBase} registro(s)` : `Exibindo ${filtradas.length} de ${totalBase} registro(s)`;
-
-      if (filtradas.length === 0) {
-        list.innerHTML = `<div class="empty-box">${naLixeira ? "Lixeira vazia." : (termo ? "Nenhum registro encontrado." : "Nenhum registro nesta pasta ainda.")}</div>`;
+      const sess = obterSessaoCofreLocal_();
+      if (!sess || !sess.uid || !sess.token) {
+        if (!silencioso) alert("Sessão em falta no navegador. Saia e entre novamente no Cofre.");
         return;
       }
 
-      filtradas.forEach(nota => {
-        const card = document.createElement("div");
-        card.className = "entry-card";
-        let anexosHtml = "";
-        (nota.anexos || []).forEach((att, idx) => {
-          let thumbHtml = "Sem prévia";
-          if (att.tipo === "pdf" && att.thumbDataUrl) thumbHtml = `<img src="${att.thumbDataUrl}" alt="${att.nome}">`;
-          else if (att.tipo === "pdf") thumbHtml = `<div class="thumb-pdf">PDF</div>`;
-          else if (att.url) thumbHtml = `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
-
-          const acoesAtt = att.url ? `<span class="link-btn" onclick="visualizarAnexo('${nota.id}', ${idx})">Ampliar</span><a class="link-btn" href="${att.url}" target="_blank">Abrir link</a>` : `<span style="color:#64748b;">${att.nome}</span>`;
-          anexosHtml += `<div class="att-row"><div class="att-thumb" onclick="visualizarAnexo('${nota.id}', ${idx})">${thumbHtml}</div><div class="att-info"><div class="att-caption">${att.legenda || att.nome}</div><div class="att-links">${acoesAtt}</div></div></div>`;
+      try {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "sync",
+            uid: sess.uid,
+            token: sess.token,
+            items: lista
+          })
         });
 
-        card.innerHTML = `
-          <div class="entry-top"><span class="folder-badge">📁 ${(nota.pasta || "").replace("MY DOCS ", "")}</span><span class="entry-date">${nota.criado || ""}</span></div>
-          <div class="entry-title">${nota.titulo || "Sem título"}</div>
-          ${nota.conteudo ? `<div class="entry-text">${nota.conteudo}</div>` : ""}
-          ${anexosHtml ? `<div class="att-list">${anexosHtml}</div>` : ""}
-          <div class="entry-actions">
-            ${nota.status === "LIXEIRA"
-              ? `<span class="act-restore" onclick="restaurarNota('${nota.id}')">♻️ Restaurar</span>`
-              : `<span class="act-edit" onclick="editarNota('${nota.id}')">✏️ Editar</span><span class="act-send" onclick="reenviarNotaTelegram('${nota.id}')">✈️ Enviar TG</span><span class="act-del" onclick="moverParaLixeira('${nota.id}')">🗑️ Excluir</span>`}
-          </div>`;
-        list.appendChild(card);
-      });
-    }
-
-    async function visualizarAnexo(notaId, idx) {
-      const nota = todasNotas.find(n => n.id === notaId);
-      const att = nota && nota.anexos ? nota.anexos[idx] : null;
-      if (!att || !att.url) return;
-      document.getElementById("modalTitle").innerText = att.legenda || att.nome;
-      document.getElementById("modalExternalLink").href = att.url;
-      const body = document.getElementById("modalBody");
-      body.innerHTML = "";
-      document.getElementById("viewerModal").style.display = "flex";
-      if (att.tipo === "pdf" && att.origem === "local" && window.pdfjsLib) {
+        const texto = await resp.text();
+        let data = null;
         try {
-          const pdf = await pdfjsLib.getDocument(att.url).promise;
-          for (let p = 1; p <= Math.min(pdf.numPages, 10); p++) {
-            const page = await pdf.getPage(p);
-            const viewport = page.getViewport({ scale: 1.1 });
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.floor(viewport.width); canvas.height = Math.floor(viewport.height);
-            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-            body.appendChild(canvas);
-          }
-          return;
-        } catch (e) {}
+          data = JSON.parse(texto);
+        } catch (e) {
+          throw new Error("Resposta inválida do GAS: " + texto.slice(0, 120));
+        }
+
+        if (!resp.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || ("HTTP " + resp.status));
+        }
+
+        if (!silencioso) {
+          alert(`Sincronizado: ${data.total ?? lista.length} registro(s) em ${data.sheet || "Arquivos"}.`);
+        }
+      } catch (err) {
+        console.error("Erro Sync Planilha:", err);
+        if (!silencioso) {
+          alert("Falha no Sync Planilha: " + (err && err.message ? err.message : err));
+        }
       }
-      body.innerHTML = att.tipo === "pdf"
-        ? `<div class="modal-fallback"><strong>PDF externo</strong><a href="${att.url}" target="_blank" class="btn btn-tg" style="text-decoration:none;">Abrir PDF ↗</a></div>`
-        : `<img src="${att.url}" alt="${att.nome}">`;
     }
 
-    function fecharModal() { document.getElementById("viewerModal").style.display = "none"; document.getElementById("modalBody").innerHTML = ""; }
+    async function salvarRegistro() {
+      const pasta = document.getElementById("campoPasta").value;
+      const titulo = document.getElementById("campoTitulo").value.trim();
+      const links = document.getElementById("campoLinks").value.trim();
+      const legenda = document.getElementById("campoLegenda").value.trim();
+      const notas = document.getElementById("campoNotas").value.trim();
 
-    function getTgConfig() { try { return JSON.parse(localStorage.getItem(TG_CFG_KEY)) || { token: "", chatId: CHAT_PADRAO_ID, autoSend: true }; } catch (e) { return { token: "", chatId: CHAT_PADRAO_ID, autoSend: true }; } }
-    function atualizarStatusPillTelegram() { const cfg = getTgConfig(); const pill = document.getElementById("tgStatusPill"); pill.innerText = cfg.token && cfg.chatId ? "✈️ Bot Conectado" : "✈️ Bot: Configurar"; pill.classList.toggle("ok", Boolean(cfg.token && cfg.chatId)); }
-    function abrirConfigTelegram() { const cfg = getTgConfig(); document.getElementById("cfgTgToken").value = cfg.token || ""; document.getElementById("cfgTgChatId").value = cfg.chatId || CHAT_PADRAO_ID; document.getElementById("cfgTgAutoSend").checked = cfg.autoSend !== false; document.getElementById("tgConfigModal").style.display = "flex"; }
-    function fecharConfigTelegram() { document.getElementById("tgConfigModal").style.display = "none"; }
-    function salvarConfigTelegram() { localStorage.setItem(TG_CFG_KEY, JSON.stringify({ token: document.getElementById("cfgTgToken").value.trim(), chatId: document.getElementById("cfgTgChatId").value.trim() || CHAT_PADRAO_ID, autoSend: document.getElementById("cfgTgAutoSend").checked })); atualizarStatusPillTelegram(); fecharConfigTelegram(); }
+      if (!titulo && !links && !notas) return alert("Preencha ao menos um campo.");
 
-    async function testarConexaoTelegram() {
-      const token = document.getElementById("cfgTgToken").value.trim();
-      const chatId = document.getElementById("cfgTgChatId").value.trim() || CHAT_PADRAO_ID;
-      if (!token) return alert("Cole o Token do Bot.");
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chatId, text: "✅ Conectado ao Cofre Pessoal!" }) });
-      const json = await res.json();
-      if (json.ok) { salvarConfigTelegram(); alert("Mensagem de teste enviada!"); } else alert("Erro: " + json.description);
-    }
+      const partes = [];
+      if (links) partes.push(links);
+      if (legenda) partes.push("Legenda: " + legenda);
+      if (notas) partes.push(notas);
+      const conteudo = partes.join("\n\n");
+      const agora = formatarDataBr();
 
-    async function enviarParaTelegram(nota) {
-      const cfg = getTgConfig();
-      if (!cfg.token || !cfg.chatId) return false;
-      const itens = (nota.anexos || []).map(a => `• ${a.legenda || a.nome}${a.origem === "link" && a.url ? `\n🔗 ${a.url}` : ""}`).join("\n");
-      let msg = `📒 *${nota.pasta}*\n📌 *${nota.titulo}*\n🕒 ${nota.atualizado}`;
-      if (nota.conteudo) msg += `\n\n${nota.conteudo}`;
-      if (itens) msg += `\n\n🗂️ *Registros:*\n${itens}`;
-      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: cfg.chatId, text: msg.slice(0, 4090), parse_mode: "Markdown", disable_web_page_preview: true }) });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.description);
-      return true;
-    }
-
-    async function reenviarNotaTelegram(id) { const nota = todasNotas.find(n => n.id === id); if (nota) { await enviarParaTelegram(nota); alert("Enviado para o Telegram!"); } }
-
-    async function puxarMensagensDoBot() {
-      const cfg = getTgConfig();
-      if (!cfg.token) return abrirConfigTelegram();
-      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/getUpdates`);
-      const json = await res.json();
-      if (!json.ok) return alert("Erro: " + json.description);
-      let qtd = 0;
-      for (const upd of (json.result || [])) {
-        const msg = upd.message || upd.channel_post;
-        if (!msg) continue;
-        const texto = (msg.text || msg.caption || "").trim();
-        (texto.match(/https?:\/\/[^\s)]+/gi) || []).forEach(url => {
-          if (!anexosPendentes.some(a => a.url === url)) {
-            anexosPendentes.push({ origem: "link", tipo: detectarTipo(url), nome: "Link_Bot", legenda: texto.replace(/https?:\/\/[^\s)]+/gi, "").trim() || "Link do Bot", dataItem: formatarDataCurta(), url, thumbDataUrl: "" });
-            qtd++;
-          }
+      if (editandoId) {
+        todasNotas = todasNotas.map(n => n.id === editandoId ? {
+          ...n, pasta, titulo: titulo || "Sem título", conteudo, atualizado: agora
+        } : n);
+      } else {
+        todasNotas.unshift({
+          id: "NOTA_" + Date.now(),
+          pasta,
+          titulo: titulo || "Sem título",
+          conteudo,
+          criado: agora,
+          atualizado: agora,
+          status: "ATIVA",
+          anexos: []
         });
       }
-      renderPendentes();
-      alert(qtd > 0 ? `${qtd} link(s) puxado(s).` : "Nenhum link novo.");
+
+      persistirNotasLocal();
+      limparFormulario();
+      renderNotas();
+      await sincronizarComPlanilha(true);
+    }
+
+    function editarNota(id) {
+      const n = todasNotas.find(x => x.id === id);
+      if (!n) return;
+      editandoId = id;
+      document.getElementById("formTitulo").textContent = "Editando registro";
+      document.getElementById("campoPasta").value = n.pasta || "MY DOCS REMÉDIOS";
+      document.getElementById("campoTitulo").value = n.titulo || "";
+      document.getElementById("campoLinks").value = n.conteudo || "";
+      document.getElementById("campoLegenda").value = "";
+      document.getElementById("campoNotas").value = "";
+    }
+
+    async function excluirNota(id) {
+      if (!confirm("Excluir este registro?")) return;
+      todasNotas = todasNotas.filter(x => x.id !== id);
+      persistirNotasLocal();
+      renderNotas();
+      await sincronizarComPlanilha(true);
+    }
+
+    function limparFormulario() {
+      editandoId = null;
+      document.getElementById("formTitulo").textContent = "+ Novo registro";
+      document.getElementById("campoTitulo").value = "";
+      document.getElementById("campoLinks").value = "";
+      document.getElementById("campoLegenda").value = "";
+      document.getElementById("campoNotas").value = "";
+    }
+
+    function isDentroTelegramWeb() {
+      return Boolean(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined)
+        || /telegram/i.test(navigator.userAgent)
+        || window.location.href.includes("tgWebAppData");
+    }
+
+    async function exportarBackup() {
+      if (isDentroTelegramWeb()) {
+        const usarTg = confirm(
+          "O Telegram Web bloqueia abrir o Explorador de Arquivos aqui.\n\n" +
+          "OK = Enviar Backup TG para o bot agora\n" +
+          "Cancelar = Abrir o Cofre no Chrome para baixar"
+        );
+        if (usarTg) {
+          await enviarBackupJsonParaTelegram();
+          return;
+        }
+        window.open("https://lucidiojf.github.io/Cofre-Pessoal/", "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      const jsonStr = JSON.stringify(todasNotas || [], null, 2);
+      const blob = new Blob([jsonStr], { type: "application/octet-stream" });
+      const nome = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
+
+      if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+        window.navigator.msSaveOrOpenBlob(blob, nome);
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nome;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1500);
     }
 
     async function enviarBackupJsonParaTelegram() {
-      const cfg = getTgConfig();
-      if (!cfg.token || !cfg.chatId) return abrirConfigTelegram();
+      const cfg = lerConfigBot();
+      if (!cfg.token || !cfg.chatId) {
+        return alert("Configure o token e o chat_id do bot em Bot antes de usar Backup TG.");
+      }
+      const nome = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      const blob = new Blob([JSON.stringify(todasNotas || [], null, 2)], { type: "application/json" });
       const fd = new FormData();
       fd.append("chat_id", cfg.chatId);
-      fd.append("document", new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" }), `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`);
-      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, { method: "POST", body: fd });
-      const json = await res.json();
-      alert(json.ok ? "Backup enviado!" : "Erro: " + json.description);
+      fd.append("document", blob, nome);
+      fd.append("caption", `Backup Cofre Pessoal (${(todasNotas || []).length} registro(s))`);
+
+      try {
+        const resp = await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, {
+          method: "POST",
+          body: fd
+        });
+        const j = await resp.json();
+        alert(j.ok ? `Backup TG enviado: ${nome}` : "Falha no Backup TG: " + (j.description || resp.status));
+      } catch (e) {
+        alert("Erro no Backup TG: " + e.message);
+      }
     }
 
- function isDentroTelegramWeb() {
-  return Boolean(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined)
-    || /telegram/i.test(navigator.userAgent)
-    || window.location.href.includes("tgWebAppData");
-}
-
-async function exportarBackup() {
-  if (isDentroTelegramWeb()) {
-    const usarTg = confirm(
-      "O Telegram Web bloqueia abrir o Explorador de Arquivos aqui.\n\n" +
-      "OK = Enviar Backup TG para o bot agora\n" +
-      "Cancelar = Abrir o Cofre no Chrome para baixar"
-    );
-    if (usarTg) {
-      await enviarBackupJsonParaTelegram();
-      return;
-    }
-    window.open("https://lucidiojf.github.io/Cofre-Pessoal/", "_blank", "noopener,noreferrer");
-    return;
-  }
-
-  const jsonStr = JSON.stringify(todasNotas || [], null, 2);
-  const blob = new Blob([jsonStr], { type: "application/octet-stream" });
-  const nome = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
-
-  if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-    window.navigator.msSaveOrOpenBlob(blob, nome);
-    return;
-  }
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = nome;
-  a.rel = "noopener";
-  a.style.display = "none";
-  document.body.appendChild(a);
-  a.click();
-
-  setTimeout(() => {
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, 1500);
-}
-    function importarBackup(event) {
-      const file = event.target.files[0];
+    function restaurarBackupArquivo(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = async e => {
-        const dados = JSON.parse(e.target.result);
-        if (Array.isArray(dados)) { todasNotas = dados; persistirNoNavegador(); renderizarTudo(); await sincronizarComPlanilha(true); }
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "[]"));
+          const lista = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+          todasNotas = lista;
+          persistirNotasLocal();
+          renderNotas();
+          alert(`Restaurado: ${lista.length} registro(s). Clique em Sync Planilha para gravar na aba Arquivos.`);
+        } catch (e) {
+          alert("Arquivo JSON inválido: " + e.message);
+        } finally {
+          event.target.value = "";
+        }
       };
       reader.readAsText(file);
-      event.target.value = "";
     }
+
+    async function enviarNotaParaTelegram(id) {
+      const n = todasNotas.find(x => x.id === id);
+      if (!n) return;
+      const cfg = lerConfigBot();
+      if (!cfg.token || !cfg.chatId) return alert("Configure o Bot primeiro.");
+      const texto = `📁 ${n.pasta || "COFRE"}\n📌 ${n.titulo || ""}\n\n${n.conteudo || ""}`;
+      try {
+        const r = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: cfg.chatId, text: texto.slice(0, 4000) })
+        });
+        const j = await r.json();
+        alert(j.ok ? "Enviado ao Telegram." : "Falha ao enviar: " + (j.description || r.status));
+      } catch (e) {
+        alert("Erro ao enviar: " + e.message);
+      }
+    }
+
+    async function lerBotAtualizacoes() {
+      const cfg = lerConfigBot();
+      if (!cfg.token) return alert("Configure o token do bot primeiro.");
+      try {
+        const r = await fetch(`https://api.telegram.org/bot${cfg.token}/getUpdates`);
+        const j = await r.json();
+        if (!j.ok) return alert("Erro no getUpdates: " + (j.description || "webhook ativo ou token inválido"));
+        const msgs = (j.result || []).filter(u => u.message && u.message.text && !u.message.text.startsWith("/"));
+        if (!msgs.length) return alert("Nenhuma mensagem nova no bot.");
+        const agora = formatarDataBr();
+        msgs.forEach(u => {
+          todasNotas.unshift({
+            id: "TG_" + u.update_id,
+            pasta: "MY DOCS REMÉDIOS",
+            titulo: u.message.text.split("\n")[0].slice(0, 80),
+            conteudo: u.message.text,
+            criado: agora,
+            atualizado: agora,
+            status: "ATIVA",
+            anexos: []
+          });
+        });
+        persistirNotasLocal();
+        renderNotas();
+        alert(`${msgs.length} mensagem(ns) importada(s) do bot.`);
+      } catch (e) {
+        alert("Erro ao ler bot: " + e.message);
+      }
+    }
+
+    function renderPastas() {
+      const pastas = ["Todas", "MY DOCS REMÉDIOS", "EXAMES", "PESSOAIS", "BOLETOS, CONTRATOS, ETC"];
+      const bar = document.getElementById("pastasBar");
+      bar.innerHTML = pastas.map(p => {
+        const qtd = p === "Todas" ? todasNotas.length : todasNotas.filter(n => (n.pasta || "") === p).length;
+        return `<button type="button" class="chip ${pastaAtiva === p ? "active" : ""}" onclick="pastaAtiva='${p}';renderNotas();">${p} ${qtd}</button>`;
+      }).join("");
+    }
+
+    function renderNotas() {
+      renderPastas();
+      const termo = (document.getElementById("buscaInput").value || "").toLowerCase().trim();
+      const filtradas = todasNotas.filter(n => {
+        const matchPasta = pastaAtiva === "Todas" || (n.pasta || "") === pastaAtiva;
+        const blob = `${n.pasta || ""} ${n.titulo || ""} ${n.conteudo || ""}`.toLowerCase();
+        return matchPasta && (!termo || blob.includes(termo));
+      });
+
+      document.getElementById("contadorTotal").textContent = `${todasNotas.length} nota(s)`;
+      const box = document.getElementById("listaNotas");
+      if (!filtradas.length) {
+        box.innerHTML = `<div class="panel muted">Nenhum registro nesta pasta ainda.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtradas.map(n => `
+        <article class="note">
+          <div class="note-meta">
+            <span class="badge">${n.pasta || "COFRE"}</span>
+            <span>${n.atualizado || n.criado || ""}</span>
+          </div>
+          <div class="note-title">${n.titulo || "Sem título"}</div>
+          <div class="note-body">${n.conteudo || ""}</div>
+          <div class="note-actions">
+            <button class="chip" type="button" onclick="editarNota('${n.id}')">Editar</button>
+            <button class="chip" type="button" onclick="enviarNotaParaTelegram('${n.id}')">Enviar TG</button>
+            <button class="danger" style="padding:5px 10px;font-size:12px;" type="button" onclick="excluirNota('${n.id}')">Excluir</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    (function init() {
+      try {
+        const local = JSON.parse(localStorage.getItem(NOTAS_LOCAL_KEY) || "[]");
+        if (Array.isArray(local)) todasNotas = local;
+      } catch (e) {}
+
+      const sess = obterSessaoCofreLocal_();
+      if (sess && sess.token) {
+        mostrarApp();
+        renderNotas();
+        carregarDaPlanilha();
+      } else {
+        document.getElementById("loginPanel").classList.remove("hidden");
+      }
+    })();
   </script>
 </body>
 </html>
