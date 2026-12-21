@@ -27,6 +27,34 @@
       flex-direction: column;
     }
 
+    .hidden { display: none !important; }
+
+    /* LOGIN DIRETO NO PAINEL */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: #fff;
+      border: 1px solid var(--cinza-borda);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .login-card h2 { font-size: 18px; }
+    .login-card p { font-size: 13px; color: #475569; }
+    .login-status { font-size: 12px; color: #b91c1c; min-height: 16px; }
+
     /* TOPO */
     header {
       background: var(--verde-topo);
@@ -49,18 +77,8 @@
       flex-wrap: wrap;
     }
 
-    .logo {
-      font-size: 16px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
+    .logo { font-size: 16px; font-weight: 800; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 
     .btn-header {
       background: rgba(255,255,255,0.22);
@@ -75,13 +93,7 @@
     }
     .btn-header:hover { background: rgba(255,255,255,0.35); }
 
-    .search-box {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: center;
-    }
-
+    .search-box { position: relative; width: 100%; display: flex; align-items: center; }
     .search-box input {
       width: 100%;
       padding: 9px 34px 9px 34px;
@@ -92,7 +104,6 @@
       background: #fff;
       color: #000;
     }
-
     .search-box::before {
       content: "🔍";
       position: absolute;
@@ -101,7 +112,6 @@
       opacity: 0.7;
       pointer-events: none;
     }
-
     .btn-clear-search {
       position: absolute;
       right: 8px;
@@ -116,7 +126,6 @@
     }
     .btn-clear-search.visible { display: block; }
 
-    /* CONTAINER PRINCIPAL */
     .container {
       width: 100%;
       max-width: 780px;
@@ -127,31 +136,16 @@
       gap: 10px;
     }
 
-    /* BARRA DE PASTAS SEMPRE VISÍVEL */
-    .folders-card {
+    .folders-card, .composer-card, .entry-card, .empty-box {
       background: #fff;
       border: 1px solid var(--cinza-borda);
       border-radius: 10px;
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      padding: 10px;
     }
 
-    .folders-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    .folders-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .folders-card { display: flex; flex-direction: column; gap: 7px; }
+    .folders-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #334155; }
+    .folders-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .folder-chip {
       border: 1px solid #cbd5e1;
@@ -166,60 +160,16 @@
       align-items: center;
       gap: 5px;
     }
+    .folder-chip.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .folder-chip.trash { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .folder-chip.trash.active { background: #dc2626; color: #fff; border-color: #dc2626; }
 
-    .folder-chip.active {
-      background: #1d4ed8;
-      color: #fff;
-      border-color: #1d4ed8;
-    }
+    .chip-count { background: rgba(0,0,0,0.08); padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    .folder-chip.active .chip-count { background: rgba(255,255,255,0.25); }
 
-    .folder-chip.trash {
-      background: #fef2f2;
-      color: #991b1b;
-      border-color: #fecaca;
-    }
-
-    .folder-chip.trash.active {
-      background: #dc2626;
-      color: #fff;
-      border-color: #dc2626;
-    }
-
-    .chip-count {
-      background: rgba(0,0,0,0.08);
-      padding: 1px 6px;
-      border-radius: 10px;
-      font-size: 10px;
-    }
-
-    .folder-chip.active .chip-count {
-      background: rgba(255,255,255,0.25);
-    }
-
-    /* EDITOR / NOVO REGISTRO ESTILO DIÁRIO */
-    .composer-card {
-      background: #fff;
-      border: 1px solid var(--cinza-borda);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .composer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .composer-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-    }
+    .composer-card { display: flex; flex-direction: column; gap: 8px; }
+    .composer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .composer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
 
     .tg-pill {
       font-size: 11px;
@@ -230,16 +180,7 @@
       color: #92400e;
       cursor: pointer;
     }
-    .tg-pill.ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .tg-pill.ok { background: #dcfce7; color: #166534; }
 
     .form-select, .form-input, .form-textarea {
       width: 100%;
@@ -250,22 +191,9 @@
       outline: none;
       background: #fff;
     }
+    .form-textarea { min-height: 58px; resize: vertical; }
 
-    .form-select:focus, .form-input:focus, .form-textarea:focus {
-      border-color: var(--azul-btn);
-    }
-
-    .form-textarea {
-      min-height: 58px;
-      resize: vertical;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn {
       border: none;
       color: #fff;
@@ -277,8 +205,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      justify-content: center;
     }
-
     .btn-save { background: var(--verde-btn); }
     .btn-sync { background: #0f766e; }
     .btn-tg { background: var(--telegram-btn); }
@@ -287,12 +215,7 @@
     .btn-cancel { background: #64748b; }
     .btn-danger { background: var(--vermelho-btn); }
 
-    .pending-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
+    .pending-list { display: flex; flex-direction: column; gap: 5px; }
     .pending-item {
       display: flex;
       align-items: center;
@@ -305,334 +228,133 @@
       font-size: 12px;
     }
 
-    /* FEED DE REGISTROS (ESTILO DIÁRIO) */
-    .feed-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 2px 2px 0;
-    }
+    .feed-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .feed-counter { font-size: 12px; font-weight: 700; color: #334155; }
+    .feed-list { display: flex; flex-direction: column; gap: 8px; }
+    .entry-card { display: flex; flex-direction: column; gap: 8px; }
+    .entry-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .folder-badge { background: #dbeafe; color: #1e40af; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 12px; }
+    .entry-date { font-size: 11px; font-weight: 700; color: #64748b; }
+    .entry-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+    .entry-text { font-size: 13px; color: #334155; white-space: pre-wrap; line-height: 1.4; }
 
-    .feed-counter {
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    .feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .entry-card {
-      background: #fff;
-      border: 1px solid var(--cinza-borda);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .entry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .folder-badge {
-      background: #dbeafe;
-      color: #1e40af;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 12px;
-    }
-
-    .entry-date {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    .entry-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .entry-text {
-      font-size: 13px;
-      color: #334155;
-      white-space: pre-wrap;
-      line-height: 1.4;
-    }
-
-    .att-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .att-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 6px 8px;
-      background: #f8fafc;
-    }
-
+    .att-list { display: flex; flex-direction: column; gap: 6px; }
+    .att-row { display: flex; align-items: center; gap: 10px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 8px; background: #f8fafc; }
     .att-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-size: 10px;
-      font-weight: 800;
-      color: #475569;
-      text-align: center;
-      cursor: pointer;
+      width: 56px; height: 56px; border-radius: 6px; border: 1px solid #cbd5e1;
+      background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; font-size: 10px; font-weight: 800; color: #475569; cursor: pointer;
     }
+    .att-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-pdf { width: 100%; height: 100%; background: #fee2e2; color: #991b1b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+    .att-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .att-caption { font-size: 13px; font-weight: 700; color: #0f172a; word-break: break-word; }
+    .att-links { display: flex; gap: 10px; font-size: 12px; }
+    .link-btn { color: #1d4ed8; font-weight: 700; text-decoration: none; cursor: pointer; }
 
-    .att-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb-pdf {
-      width: 100%;
-      height: 100%;
-      background: #fee2e2;
-      color: #991b1b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .att-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .att-caption {
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
-      word-break: break-word;
-    }
-
-    .att-links {
-      display: flex;
-      gap: 10px;
-      font-size: 12px;
-    }
-
-    .link-btn {
-      color: #1d4ed8;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .entry-actions {
-      display: flex;
-      gap: 12px;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
+    .entry-actions { display: flex; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 6px; font-size: 12px; font-weight: 700; }
     .act-edit { color: #2563eb; cursor: pointer; }
     .act-send { color: #0f766e; cursor: pointer; }
     .act-del { color: #dc2626; cursor: pointer; }
     .act-restore { color: #16a34a; cursor: pointer; }
+    .empty-box { text-align: center; color: #64748b; font-size: 13px; padding: 20px; border-style: dashed; }
 
-    .empty-box {
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      color: #64748b;
-      font-size: 13px;
-    }
-
-    /* MODAIS */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 12px;
-    }
-
-    .modal-box {
-      background: #fff;
-      width: 95vw;
-      height: 90vh;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .config-box {
-      background: #fff;
-      width: 100%;
-      max-width: 430px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .modal-top {
-      padding: 10px 14px;
-      background: #1e293b;
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      gap: 8px;
-    }
-
-    .modal-body {
-      flex: 1;
-      background: #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow: auto;
-      padding: 12px;
-      gap: 10px;
-    }
-
-    .modal-body img, .modal-body canvas {
-      max-width: 100%;
-      height: auto;
-      background: #fff;
-    }
-
-    .config-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .config-body label {
-      font-weight: 700;
-      color: #334155;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .modal-fallback {
-      background: #fff;
-      color: #0f172a;
-      padding: 16px;
-      border-radius: 8px;
-      text-align: center;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px; }
+    .modal-box { background: #fff; width: 95vw; height: 90vh; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; }
+    .config-box { background: #fff; width: 100%; max-width: 430px; border-radius: 8px; overflow: hidden; }
+    .modal-top { padding: 10px 14px; background: #1e293b; color: #fff; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; }
+    .modal-body { flex: 1; background: #334155; display: flex; flex-direction: column; align-items: center; overflow: auto; padding: 12px; gap: 10px; }
+    .modal-body img, .modal-body canvas { max-width: 100%; height: auto; background: #fff; }
+    .config-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+    .config-body label { font-weight: 700; color: #334155; display: block; margin-bottom: 3px; }
+    .modal-fallback { background: #fff; color: #0f172a; padding: 16px; border-radius: 8px; text-align: center; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="top-row">
-      <div class="logo">📒 Cofre Pessoal</div>
-      <div class="header-actions">
-        <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
-        <button class="btn-header" id="btnBackupTg" onclick="enviarBackupJsonParaTelegram()">📤 Backup TG</button>
-        <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
-        <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
-        <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
-      </div>
+  <!-- TELA DE LOGIN -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h2>🔐 Cofre Pessoal</h2>
+      <p>Digite a senha cadastrada em <strong>SENHA_COFRE</strong> e escolha por quanto tempo manter a sessão.</p>
+      <input type="password" id="loginSenhaInput" class="form-input" placeholder="Senha do cofre" onkeydown="if(event.key==='Enter') fazerLoginCofre()">
+      <select id="loginValidadeSelect" class="form-select">
+        <option value="1">Diariamente (1 dia)</option>
+        <option value="7">1 semana (7 dias)</option>
+        <option value="14">2 semanas (14 dias)</option>
+        <option value="30">1 mês (30 dias)</option>
+      </select>
+      <button type="button" class="btn btn-save" id="btnLoginCofre" onclick="fazerLoginCofre()">Entrar no Cofre</button>
+      <div id="loginStatus" class="login-status"></div>
     </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar exame, remédio, legenda, pasta ou link..." oninput="aoDigitarBusca()">
-      <button type="button" id="btnClearSearch" class="btn-clear-search" onclick="limparBusca()">✕</button>
-    </div>
-  </header>
+  </div>
 
-  <div class="container">
-
-    <!-- PASTAS SEMPRE VISÍVEIS -->
-    <div class="folders-card">
-      <div class="folders-header">
-        <span>Pastas</span>
-        <span id="totalResumo">0 nota(s)</span>
+  <!-- APLICAÇÃO -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="top-row">
+        <div class="logo">📒 Cofre Pessoal</div>
+        <div class="header-actions">
+          <button class="btn-header" onclick="abrirConfigTelegram()">✈️ Bot</button>
+          <button class="btn-header" id="btnBackupTg" onclick="enviarBackupJsonParaTelegram()">📤 Backup TG</button>
+          <button class="btn-header" onclick="exportarBackup()">⬇️ Backup</button>
+          <button class="btn-header" onclick="document.getElementById('importInput').click()">⬆️ Restaurar</button>
+          <button class="btn-header" onclick="sairCofre()">🚪 Sair</button>
+          <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importarBackup(event)">
+        </div>
       </div>
-      <div class="folders-grid" id="foldersBar"></div>
-    </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar exame, remédio, legenda, pasta ou link..." oninput="aoDigitarBusca()">
+        <button type="button" id="btnClearSearch" class="btn-clear-search" onclick="limparBusca()">✕</button>
+      </div>
+    </header>
 
-    <!-- FORMULÁRIO RÁPIDO ESTILO DIÁRIO -->
-    <div class="composer-card">
-      <div class="composer-top">
-        <span class="composer-title" id="composerModeLabel">➕ Novo registro</span>
-        <span class="tg-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Configurar</span>
+    <div class="container">
+      <div class="folders-card">
+        <div class="folders-header">
+          <span>Pastas</span>
+          <span id="totalResumo">0 nota(s)</span>
+        </div>
+        <div class="folders-grid" id="foldersBar"></div>
       </div>
 
-      <div class="form-row">
+      <div class="composer-card">
+        <div class="composer-top">
+          <span class="composer-title" id="composerModeLabel">➕ Novo registro</span>
+          <span class="tg-pill" id="tgStatusPill" onclick="abrirConfigTelegram()">✈️ Bot: Configurar</span>
+        </div>
+
         <select id="notaPasta" class="form-select">
           <option value="MY DOCS REMÉDIOS">📁 MY DOCS REMÉDIOS</option>
           <option value="MY DOCS EXAMES">📁 MY DOCS EXAMES</option>
           <option value="MY DOCS PESSOAIS">📁 MY DOCS PESSOAIS</option>
           <option value="MY DOCS BOLETOS, CONTRATOS, ETC">📁 MY DOCS BOLETOS, CONTRATOS, ETC</option>
         </select>
+
+        <input type="text" id="notaTitulo" class="form-input" placeholder="Título (ex: Exames 16/12/2026, Prednisolona...)">
+        <textarea id="diarioLinksInput" class="form-textarea" placeholder="Cole 1 ou vários links (Catbox, fotos, PDFs — um por linha)"></textarea>
+        <input type="text" id="diarioLegendaInput" class="form-input" placeholder="Legenda para o link ou anexo (ex: Preparo Colonoscopia)">
+        <textarea id="notaConteudo" class="form-textarea" placeholder="Anotações extras (opcional)..."></textarea>
+
+        <div class="pending-list" id="pendingAttachments"></div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-save" id="btnSave" onclick="salvarRegistro(true)">💾 Salvar</button>
+          <button type="button" class="btn btn-sync" id="btnSyncPlanilha" onclick="sincronizarComPlanilha(true)">☁️ Sync Planilha</button>
+          <button type="button" class="btn btn-sync" id="btnPullBot" onclick="puxarMensagensDoBot()">🔄 Ler Bot</button>
+          <button type="button" class="btn btn-catbox" onclick="abrirCatbox()">📤 Catbox</button>
+          <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
+          <button type="button" class="btn btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo</button>
+          <button type="button" class="btn btn-cancel" id="btnCancelEdit" onclick="limparFormulario()" style="display:none;">Cancelar</button>
+        </div>
       </div>
 
-      <input type="text" id="notaTitulo" class="form-input" placeholder="Título (ex: Exames 16/12/2026, Prednisolona...)">
-      <textarea id="diarioLinksInput" class="form-textarea" placeholder="Cole 1 ou vários links (Catbox, fotos, PDFs — um por linha)"></textarea>
-      <input type="text" id="diarioLegendaInput" class="form-input" placeholder="Legenda para o link ou anexo (ex: Preparo Colonoscopia)">
-      <textarea id="notaConteudo" class="form-textarea" placeholder="Anotações extras (opcional)..."></textarea>
-
-      <div class="pending-list" id="pendingAttachments"></div>
-
-      <div class="toolbar-actions">
-        <button type="button" class="btn btn-save" id="btnSave" onclick="salvarRegistro(true)">💾 Salvar</button>
-        <button type="button" class="btn btn-sync" id="btnPullBot" onclick="puxarMensagensDoBot()">🔄 Ler Bot</button>
-        <button type="button" class="btn btn-catbox" onclick="abrirCatbox()">📤 Catbox</button>
-        <input type="file" id="fileInput" multiple accept="application/pdf,image/*" style="display:none;" onchange="adicionarArquivosLocais(event)">
-        <button type="button" class="btn btn-attach" onclick="document.getElementById('fileInput').click()">📎 Arquivo</button>
-        <button type="button" class="btn btn-cancel" id="btnCancelEdit" onclick="limparFormulario()" style="display:none;">Cancelar</button>
+      <div class="feed-header">
+        <span class="feed-counter" id="feedCounter">Exibindo 0 de 0 registro(s)</span>
+        <button type="button" class="btn btn-danger" id="btnEmptyTrash" onclick="esvaziarLixeira()" style="display:none; padding:4px 9px; font-size:11px;">Limpar Lixeira</button>
       </div>
+      <div class="feed-list" id="feedList"></div>
     </div>
-
-    <!-- FEED PRINCIPAL -->
-    <div class="feed-header">
-      <span class="feed-counter" id="feedCounter">Exibindo 0 de 0 registro(s)</span>
-      <button type="button" class="btn btn-danger" id="btnEmptyTrash" onclick="esvaziarLixeira()" style="display:none; padding:4px 9px; font-size:11px;">Limpar Lixeira</button>
-    </div>
-    <div class="feed-list" id="feedList"></div>
-
   </div>
 
   <!-- MODAL VISUALIZADOR -->
@@ -678,6 +400,10 @@
   </div>
 
   <script>
+    // COLE AQUI A URL /exec DO COFRE PESSOAL (a mesma do ping cofre_online)
+    const API_URL = "https://script.google.com/macros/s/AKfycbzY8VITQlPgpWGlJMBBX9SJ9t9ks5nLC_kS3JT_PZnqLJHXU487VcDLAt-duO2JCL_u/exec";
+
+    const SESSAO_KEY = "cofre_sessao_v1";
     const STORAGE_KEY = "SOMNOTE_DIARIO_MISTO_V2";
     const TG_CFG_KEY = "SOMNOTE_TG_CONFIG_V2";
     const CHAT_PADRAO_ID = "8696819822";
@@ -695,34 +421,128 @@
     }
 
     let todasNotas = [];
-    let pastaAtiva = "TODAS"; // "TODAS", nome da pasta, ou "LIXEIRA"
+    let pastaAtiva = "TODAS";
     let editandoId = null;
     let anexosPendentes = [];
 
-    window.onload = () => {
-      carregarDoNavegador();
-      atualizarStatusPillTelegram();
-      renderizarTudo();
-    };
-
-    function abrirCatbox() {
-      window.open("https://catbox.moe/#", "_blank", "noopener,noreferrer");
+    function lerSessao() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SESSAO_KEY));
+        if (!s || !s.token || Date.now() > Number(s.expires_at || s.expiresAt || 0)) {
+          localStorage.removeItem(SESSAO_KEY);
+          return null;
+        }
+        return { uid: String(s.uid || "cofre_web"), token: String(s.token), expiresAt: Number(s.expires_at || s.expiresAt) };
+      } catch (e) {
+        return null;
+      }
     }
 
-    function carregarDoNavegador() {
-      try {
-        todasNotas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch (e) {
-        todasNotas = [];
+    function salvarSessao(sess) {
+      localStorage.setItem(SESSAO_KEY, JSON.stringify({
+        uid: sess.uid || "cofre_web",
+        token: sess.token,
+        expires_at: Number(sess.expiresAt || sess.expires_at || 0)
+      }));
+    }
+
+    function sairCofre() {
+      localStorage.removeItem(SESSAO_KEY);
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginStatus").innerText = "Sessão encerrada.";
+    }
+
+    async function fazerLoginCofre() {
+      const senha = document.getElementById("loginSenhaInput").value.trim();
+      const dias = Number(document.getElementById("loginValidadeSelect").value || 1);
+      const statusEl = document.getElementById("loginStatus");
+      if (!senha) {
+        statusEl.innerText = "Digite a senha.";
+        return;
       }
+      if (!API_URL || API_URL.includes("COLE_AQUI")) {
+        statusEl.innerText = "Configure o API_URL no index.html.";
+        return;
+      }
+      const btn = document.getElementById("btnLoginCofre");
+      btn.disabled = true;
+      statusEl.innerText = "Validando...";
+      try {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "login", senha, dias, uid: "cofre_web" })
+        });
+        const data = await resp.json();
+        if (!data.ok || !data.session) {
+          statusEl.innerText = data.error || "Senha incorreta.";
+          return;
+        }
+        salvarSessao(data.session);
+        document.getElementById("loginSenhaInput").value = "";
+        statusEl.innerText = "";
+        await iniciarApp();
+      } catch (e) {
+        statusEl.innerText = "Falha ao conectar no GAS.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function sincronizarComPlanilha(mostrarAviso = false) {
+      const sess = lerSessao();
+      if (!sess || !API_URL || API_URL.includes("COLE_AQUI")) return;
+      try {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "sync", uid: sess.uid, token: sess.token, items: todasNotas })
+        });
+        const data = await resp.json();
+        if (data.ok && mostrarAviso) alert(`Planilha sincronizada (${data.total} registro(s)).`);
+      } catch (e) {
+        if (mostrarAviso) alert("Erro ao sincronizar planilha.");
+      }
+    }
+
+    async function carregarDaPlanilha() {
+      const sess = lerSessao();
+      if (!sess || !API_URL || API_URL.includes("COLE_AQUI")) return;
+      try {
+        const url = `${API_URL}?action=list&uid=${encodeURIComponent(sess.uid)}&token=${encodeURIComponent(sess.token)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          todasNotas = data.items;
+          persistirNoNavegador();
+        }
+      } catch (e) {}
+    }
+
+    async function iniciarApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      carregarDoNavegador();
+      await carregarDaPlanilha();
+      atualizarStatusPillTelegram();
+      renderizarTudo();
+    }
+
+    window.onload = async () => {
+      if (lerSessao()) {
+        await iniciarApp();
+      }
+    };
+
+    function abrirCatbox() { window.open("https://catbox.moe/#", "_blank", "noopener,noreferrer"); }
+
+    function carregarDoNavegador() {
+      try { todasNotas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { todasNotas = []; }
     }
 
     function persistirNoNavegador() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(todasNotas));
-      } catch (e) {
-        alert("Espaço local cheio. Prefira links do Catbox e exporte Backup .json.");
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todasNotas)); } catch (e) {}
     }
 
     function formatarDataCurta() {
@@ -760,22 +580,15 @@
 
     function selecionarPasta(nomePasta) {
       pastaAtiva = nomePasta;
-      if (PASTAS.includes(nomePasta)) {
-        document.getElementById("notaPasta").value = nomePasta;
-      }
+      if (PASTAS.includes(nomePasta)) document.getElementById("notaPasta").value = nomePasta;
       renderizarTudo();
     }
 
-    function renderizarTudo() {
-      renderPastas();
-      renderPendentes();
-      renderFeed();
-    }
+    function renderizarTudo() { renderPastas(); renderPendentes(); renderFeed(); }
 
     function renderPastas() {
       const bar = document.getElementById("foldersBar");
       bar.innerHTML = "";
-
       const ativas = todasNotas.filter(n => n.status !== "LIXEIRA");
       const lixo = todasNotas.filter(n => n.status === "LIXEIRA");
       document.getElementById("totalResumo").innerText = `${ativas.length} nota(s)`;
@@ -791,9 +604,7 @@
 
       bar.appendChild(criarChip("📚 Todas", "TODAS", ativas.length));
       PASTAS.forEach(p => {
-        const qtd = ativas.filter(n => n.pasta === p).length;
-        const nomeCurto = p.replace("MY DOCS ", "");
-        bar.appendChild(criarChip(`📁 ${nomeCurto}`, p, qtd));
+        bar.appendChild(criarChip(`📁 ${p.replace("MY DOCS ", "")}`, p, ativas.filter(n => n.pasta === p).length));
       });
       bar.appendChild(criarChip("🗑️ Lixeira", "LIXEIRA", lixo.length, true));
     }
@@ -809,9 +620,7 @@
         canvas.height = Math.max(1, Math.floor(viewport.height));
         await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
         return canvas.toDataURL("image/jpeg", 0.75);
-      } catch (e) {
-        return "";
-      }
+      } catch (e) { return ""; }
     }
 
     function adicionarArquivosLocais(event) {
@@ -822,23 +631,12 @@
         reader.onload = async e => {
           const dataUrl = e.target.result;
           const tipo = detectarTipo(file.name, file.type);
-          const item = {
-            origem: "local",
-            tipo,
-            nome: file.name,
-            legenda: legenda || file.name,
-            dataItem: hoje,
-            url: dataUrl,
-            thumbDataUrl: ""
-          };
+          const item = { origem: "local", tipo, nome: file.name, legenda: legenda || file.name, dataItem: hoje, url: dataUrl, thumbDataUrl: "" };
           anexosPendentes.push(item);
           renderPendentes();
           if (tipo === "pdf") {
             const thumb = await gerarMiniaturaPdfLocal(dataUrl);
-            if (thumb) {
-              item.thumbDataUrl = thumb;
-              renderPendentes();
-            }
+            if (thumb) { item.thumbDataUrl = thumb; renderPendentes(); }
           }
         };
         reader.readAsDataURL(file);
@@ -852,18 +650,12 @@
       anexosPendentes.forEach((att, idx) => {
         const div = document.createElement("div");
         div.className = "pending-item";
-        div.innerHTML = `
-          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📎 ${att.legenda || att.nome}</span>
-          <button type="button" onclick="removerPendente(${idx})" style="background:none; border:none; color:#dc2626; font-weight:800; cursor:pointer;">✕</button>
-        `;
+        div.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📎 ${att.legenda || att.nome}</span><button type="button" onclick="removerPendente(${idx})" style="background:none;border:none;color:#dc2626;font-weight:800;cursor:pointer;">✕</button>`;
         box.appendChild(div);
       });
     }
 
-    function removerPendente(idx) {
-      anexosPendentes.splice(idx, 1);
-      renderPendentes();
-    }
+    function removerPendente(idx) { anexosPendentes.splice(idx, 1); renderPendentes(); }
 
     function limparFormulario() {
       editandoId = null;
@@ -883,7 +675,6 @@
       const rawLinks = document.getElementById("diarioLinksInput").value;
       const legenda = document.getElementById("diarioLegendaInput").value.trim();
       const conteudo = document.getElementById("notaConteudo").value.trim();
-
       const urls = rawLinks.split(/\r?\n/).map(u => u.trim()).filter(Boolean);
       const hoje = formatarDataCurta();
       const agora = formatarDataHora();
@@ -892,15 +683,7 @@
       urls.forEach((url, idx) => {
         const partes = url.split("?")[0].split("/");
         const nomePadrao = decodeURIComponent(partes[partes.length - 1] || `Link_${idx + 1}`);
-        novosAnexos.push({
-          origem: "link",
-          tipo: detectarTipo(url),
-          nome: nomePadrao,
-          legenda: urls.length > 1 && legenda ? `${legenda} (${idx + 1})` : (legenda || nomePadrao),
-          dataItem: hoje,
-          url,
-          thumbDataUrl: ""
-        });
+        novosAnexos.push({ origem: "link", tipo: detectarTipo(url), nome: nomePadrao, legenda: urls.length > 1 && legenda ? `${legenda} (${idx + 1})` : (legenda || nomePadrao), dataItem: hoje, url, thumbDataUrl: "" });
       });
 
       if (!tituloInput && !conteudo && novosAnexos.length === 0 && !legenda) {
@@ -909,31 +692,14 @@
 
       const titulo = tituloInput || legenda || "Sem título";
       let notaSalva;
-
       if (editandoId) {
         const idx = todasNotas.findIndex(n => n.id === editandoId);
         if (idx !== -1) {
-          todasNotas[idx] = {
-            ...todasNotas[idx],
-            pasta,
-            titulo,
-            conteudo,
-            atualizado: agora,
-            anexos: novosAnexos
-          };
+          todasNotas[idx] = { ...todasNotas[idx], pasta, titulo, conteudo, atualizado: agora, anexos: novosAnexos };
           notaSalva = todasNotas[idx];
         }
       } else {
-        notaSalva = {
-          id: "NOTA_" + Date.now(),
-          pasta,
-          titulo,
-          conteudo,
-          criado: agora,
-          atualizado: agora,
-          anexos: novosAnexos,
-          status: "ATIVA"
-        };
+        notaSalva = { id: "NOTA_" + Date.now(), pasta, titulo, conteudo, criado: agora, atualizado: agora, anexos: novosAnexos, status: "ATIVA" };
         todasNotas.unshift(notaSalva);
       }
 
@@ -941,20 +707,15 @@
       if (pastaAtiva === "LIXEIRA") pastaAtiva = pasta;
       limparFormulario();
       renderizarTudo();
+      await sincronizarComPlanilha(false);
 
       const cfg = getTgConfig();
       if (enviarAuto && cfg.autoSend && cfg.token && cfg.chatId && notaSalva) {
         const btn = document.getElementById("btnSave");
         btn.innerText = "⏳ Enviando...";
         btn.disabled = true;
-        try {
-          await enviarParaTelegram(notaSalva);
-        } catch (e) {
-          alert("Salvo localmente, mas erro no Telegram: " + e.message);
-        } finally {
-          btn.innerText = "💾 Salvar";
-          btn.disabled = false;
-        }
+        try { await enviarParaTelegram(notaSalva); } catch (e) { alert("Salvo, mas erro no Telegram: " + e.message); }
+        finally { btn.innerText = "💾 Salvar"; btn.disabled = false; }
       }
     }
 
@@ -974,30 +735,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function moverParaLixeira(id) {
+    async function moverParaLixeira(id) {
       if (!confirm("Mover este registro para a lixeira?")) return;
       const idx = todasNotas.findIndex(n => n.id === id);
-      if (idx !== -1) {
-        todasNotas[idx].status = "LIXEIRA";
-        persistirNoNavegador();
-        renderizarTudo();
-      }
+      if (idx !== -1) { todasNotas[idx].status = "LIXEIRA"; persistirNoNavegador(); renderizarTudo(); await sincronizarComPlanilha(false); }
     }
 
-    function restaurarNota(id) {
+    async function restaurarNota(id) {
       const idx = todasNotas.findIndex(n => n.id === id);
-      if (idx !== -1) {
-        todasNotas[idx].status = "ATIVA";
-        persistirNoNavegador();
-        renderizarTudo();
-      }
+      if (idx !== -1) { todasNotas[idx].status = "ATIVA"; persistirNoNavegador(); renderizarTudo(); await sincronizarComPlanilha(false); }
     }
 
-    function esvaziarLixeira() {
+    async function esvaziarLixeira() {
       if (!confirm("Excluir permanentemente todos os itens da lixeira?")) return;
       todasNotas = todasNotas.filter(n => n.status !== "LIXEIRA");
       persistirNoNavegador();
       renderizarTudo();
+      await sincronizarComPlanilha(false);
     }
 
     function renderFeed() {
@@ -1009,14 +763,8 @@
       const naLixeira = pastaAtiva === "LIXEIRA";
       btnEmpty.style.display = naLixeira ? "inline-flex" : "none";
 
-      let base = naLixeira
-        ? todasNotas.filter(n => n.status === "LIXEIRA")
-        : todasNotas.filter(n => n.status !== "LIXEIRA");
-
-      // Se houver busca digitada, pesquisa em TODAS as pastas ativas na hora
-      if (!termo && !naLixeira && pastaAtiva !== "TODAS") {
-        base = base.filter(n => n.pasta === pastaAtiva);
-      }
+      let base = naLixeira ? todasNotas.filter(n => n.status === "LIXEIRA") : todasNotas.filter(n => n.status !== "LIXEIRA");
+      if (!termo && !naLixeira && pastaAtiva !== "TODAS") base = base.filter(n => n.pasta === pastaAtiva);
 
       const filtradas = termo
         ? base.filter(n => {
@@ -1025,67 +773,38 @@
           })
         : base;
 
-      const totalBase = naLixeira
-        ? todasNotas.filter(n => n.status === "LIXEIRA").length
-        : todasNotas.filter(n => n.status !== "LIXEIRA").length;
-
-      document.getElementById("feedCounter").innerText = termo
-        ? `Busca: ${filtradas.length} de ${totalBase} registro(s)`
-        : `Exibindo ${filtradas.length} de ${totalBase} registro(s)`;
+      const totalBase = naLixeira ? todasNotas.filter(n => n.status === "LIXEIRA").length : todasNotas.filter(n => n.status !== "LIXEIRA").length;
+      document.getElementById("feedCounter").innerText = termo ? `Busca: ${filtradas.length} de ${totalBase} registro(s)` : `Exibindo ${filtradas.length} de ${totalBase} registro(s)`;
 
       if (filtradas.length === 0) {
-        list.innerHTML = `<div class="empty-box">${naLixeira ? "Lixeira vazia." : (termo ? "Nenhum registro encontrado para esta busca." : "Nenhum registro nesta pasta ainda.")}</div>`;
+        list.innerHTML = `<div class="empty-box">${naLixeira ? "Lixeira vazia." : (termo ? "Nenhum registro encontrado." : "Nenhum registro nesta pasta ainda.")}</div>`;
         return;
       }
 
       filtradas.forEach(nota => {
         const card = document.createElement("div");
         card.className = "entry-card";
-
-        const nomePastaCurto = (nota.pasta || "").replace("MY DOCS ", "");
         let anexosHtml = "";
         (nota.anexos || []).forEach((att, idx) => {
           let thumbHtml = "Sem prévia";
-          if (att.tipo === "pdf" && att.thumbDataUrl) {
-            thumbHtml = `<img src="${att.thumbDataUrl}" alt="${att.nome}">`;
-          } else if (att.tipo === "pdf") {
-            thumbHtml = `<div class="thumb-pdf">PDF</div>`;
-          } else if (att.url) {
-            thumbHtml = `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
-          }
+          if (att.tipo === "pdf" && att.thumbDataUrl) thumbHtml = `<img src="${att.thumbDataUrl}" alt="${att.nome}">`;
+          else if (att.tipo === "pdf") thumbHtml = `<div class="thumb-pdf">PDF</div>`;
+          else if (att.url) thumbHtml = `<img src="${att.url}" alt="${att.nome}" onerror="this.parentElement.innerHTML='Sem prévia'">`;
 
-          const acoesAtt = att.url
-            ? `<span class="link-btn" onclick="visualizarAnexo('${nota.id}', ${idx})">Ampliar</span><a class="link-btn" href="${att.url}" target="_blank">Abrir link</a>`
-            : `<span style="color:#64748b;">${att.nome}</span>`;
-
-          anexosHtml += `
-            <div class="att-row">
-              <div class="att-thumb" onclick="visualizarAnexo('${nota.id}', ${idx})">${thumbHtml}</div>
-              <div class="att-info">
-                <div class="att-caption">${att.legenda || att.nome}</div>
-                <div class="att-links">${acoesAtt}</div>
-              </div>
-            </div>
-          `;
+          const acoesAtt = att.url ? `<span class="link-btn" onclick="visualizarAnexo('${nota.id}', ${idx})">Ampliar</span><a class="link-btn" href="${att.url}" target="_blank">Abrir link</a>` : `<span style="color:#64748b;">${att.nome}</span>`;
+          anexosHtml += `<div class="att-row"><div class="att-thumb" onclick="visualizarAnexo('${nota.id}', ${idx})">${thumbHtml}</div><div class="att-info"><div class="att-caption">${att.legenda || att.nome}</div><div class="att-links">${acoesAtt}</div></div></div>`;
         });
 
         card.innerHTML = `
-          <div class="entry-top">
-            <span class="folder-badge">📁 ${nomePastaCurto}</span>
-            <span class="entry-date">${nota.criado || ""}</span>
-          </div>
+          <div class="entry-top"><span class="folder-badge">📁 ${(nota.pasta || "").replace("MY DOCS ", "")}</span><span class="entry-date">${nota.criado || ""}</span></div>
           <div class="entry-title">${nota.titulo || "Sem título"}</div>
           ${nota.conteudo ? `<div class="entry-text">${nota.conteudo}</div>` : ""}
           ${anexosHtml ? `<div class="att-list">${anexosHtml}</div>` : ""}
           <div class="entry-actions">
             ${nota.status === "LIXEIRA"
               ? `<span class="act-restore" onclick="restaurarNota('${nota.id}')">♻️ Restaurar</span>`
-              : `<span class="act-edit" onclick="editarNota('${nota.id}')">✏️ Editar</span>
-                 <span class="act-send" onclick="reenviarNotaTelegram('${nota.id}')">✈️ Enviar TG</span>
-                 <span class="act-del" onclick="moverParaLixeira('${nota.id}')">🗑️ Excluir</span>`
-            }
-          </div>
-        `;
+              : `<span class="act-edit" onclick="editarNota('${nota.id}')">✏️ Editar</span><span class="act-send" onclick="reenviarNotaTelegram('${nota.id}')">✈️ Enviar TG</span><span class="act-del" onclick="moverParaLixeira('${nota.id}')">🗑️ Excluir</span>`}
+          </div>`;
         list.appendChild(card);
       });
     }
@@ -1094,257 +813,109 @@
       const nota = todasNotas.find(n => n.id === notaId);
       const att = nota && nota.anexos ? nota.anexos[idx] : null;
       if (!att || !att.url) return;
-
       document.getElementById("modalTitle").innerText = att.legenda || att.nome;
       document.getElementById("modalExternalLink").href = att.url;
       const body = document.getElementById("modalBody");
       body.innerHTML = "";
       document.getElementById("viewerModal").style.display = "flex";
-
-      if (att.tipo === "pdf") {
-        if (att.origem === "local" && window.pdfjsLib) {
-          try {
-            const pdf = await pdfjsLib.getDocument(att.url).promise;
-            const max = Math.min(pdf.numPages, 10);
-            for (let p = 1; p <= max; p++) {
-              const page = await pdf.getPage(p);
-              const viewport = page.getViewport({ scale: 1.1 });
-              const canvas = document.createElement("canvas");
-              canvas.width = Math.floor(viewport.width);
-              canvas.height = Math.floor(viewport.height);
-              await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-              body.appendChild(canvas);
-            }
-            return;
-          } catch (e) {}
-        }
-        body.innerHTML = `
-          <div class="modal-fallback">
-            <strong>PDF externo</strong>
-            <span style="font-size:12px; color:#475569;">Toque abaixo para abrir o documento completo.</span>
-            <a href="${att.url}" target="_blank" class="btn btn-tg" style="justify-content:center; text-decoration:none;">Abrir PDF ↗</a>
-          </div>
-        `;
-      } else {
-        body.innerHTML = `<img src="${att.url}" alt="${att.nome}">`;
+      if (att.tipo === "pdf" && att.origem === "local" && window.pdfjsLib) {
+        try {
+          const pdf = await pdfjsLib.getDocument(att.url).promise;
+          for (let p = 1; p <= Math.min(pdf.numPages, 10); p++) {
+            const page = await pdf.getPage(p);
+            const viewport = page.getViewport({ scale: 1.1 });
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.floor(viewport.width); canvas.height = Math.floor(viewport.height);
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+            body.appendChild(canvas);
+          }
+          return;
+        } catch (e) {}
       }
+      body.innerHTML = att.tipo === "pdf"
+        ? `<div class="modal-fallback"><strong>PDF externo</strong><a href="${att.url}" target="_blank" class="btn btn-tg" style="text-decoration:none;">Abrir PDF ↗</a></div>`
+        : `<img src="${att.url}" alt="${att.nome}">`;
     }
 
-    function fecharModal() {
-      document.getElementById("viewerModal").style.display = "none";
-      document.getElementById("modalBody").innerHTML = "";
-    }
+    function fecharModal() { document.getElementById("viewerModal").style.display = "none"; document.getElementById("modalBody").innerHTML = ""; }
 
-    /* TELEGRAM */
-    function getTgConfig() {
-      try {
-        const s = JSON.parse(localStorage.getItem(TG_CFG_KEY));
-        if (s) return s;
-      } catch (e) {}
-      return { token: "", chatId: CHAT_PADRAO_ID, autoSend: true };
-    }
-
-    function atualizarStatusPillTelegram() {
-      const cfg = getTgConfig();
-      const pill = document.getElementById("tgStatusPill");
-      if (cfg.token && cfg.chatId) {
-        pill.innerText = "✈️ Bot Conectado";
-        pill.classList.add("ok");
-      } else {
-        pill.innerText = "✈️ Bot: Configurar";
-        pill.classList.remove("ok");
-      }
-    }
-
-    function abrirConfigTelegram() {
-      const cfg = getTgConfig();
-      document.getElementById("cfgTgToken").value = cfg.token || "";
-      document.getElementById("cfgTgChatId").value = cfg.chatId || CHAT_PADRAO_ID;
-      document.getElementById("cfgTgAutoSend").checked = cfg.autoSend !== false;
-      document.getElementById("tgConfigModal").style.display = "flex";
-    }
-
-    function fecharConfigTelegram() {
-      document.getElementById("tgConfigModal").style.display = "none";
-    }
-
-    function salvarConfigTelegram() {
-      const token = document.getElementById("cfgTgToken").value.trim();
-      const chatId = document.getElementById("cfgTgChatId").value.trim() || CHAT_PADRAO_ID;
-      const autoSend = document.getElementById("cfgTgAutoSend").checked;
-      localStorage.setItem(TG_CFG_KEY, JSON.stringify({ token, chatId, autoSend }));
-      atualizarStatusPillTelegram();
-      fecharConfigTelegram();
-    }
+    function getTgConfig() { try { return JSON.parse(localStorage.getItem(TG_CFG_KEY)) || { token: "", chatId: CHAT_PADRAO_ID, autoSend: true }; } catch (e) { return { token: "", chatId: CHAT_PADRAO_ID, autoSend: true }; } }
+    function atualizarStatusPillTelegram() { const cfg = getTgConfig(); const pill = document.getElementById("tgStatusPill"); pill.innerText = cfg.token && cfg.chatId ? "✈️ Bot Conectado" : "✈️ Bot: Configurar"; pill.classList.toggle("ok", Boolean(cfg.token && cfg.chatId)); }
+    function abrirConfigTelegram() { const cfg = getTgConfig(); document.getElementById("cfgTgToken").value = cfg.token || ""; document.getElementById("cfgTgChatId").value = cfg.chatId || CHAT_PADRAO_ID; document.getElementById("cfgTgAutoSend").checked = cfg.autoSend !== false; document.getElementById("tgConfigModal").style.display = "flex"; }
+    function fecharConfigTelegram() { document.getElementById("tgConfigModal").style.display = "none"; }
+    function salvarConfigTelegram() { localStorage.setItem(TG_CFG_KEY, JSON.stringify({ token: document.getElementById("cfgTgToken").value.trim(), chatId: document.getElementById("cfgTgChatId").value.trim() || CHAT_PADRAO_ID, autoSend: document.getElementById("cfgTgAutoSend").checked })); atualizarStatusPillTelegram(); fecharConfigTelegram(); }
 
     async function testarConexaoTelegram() {
       const token = document.getElementById("cfgTgToken").value.trim();
       const chatId = document.getElementById("cfgTgChatId").value.trim() || CHAT_PADRAO_ID;
       if (!token) return alert("Cole o Token do Bot.");
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, text: "✅ Conectado ao Cofre Pessoal!" })
-        });
-        const json = await res.json();
-        if (json.ok) {
-          salvarConfigTelegram();
-          alert("Mensagem de teste enviada!");
-        } else {
-          alert("Erro: " + json.description);
-        }
-      } catch (e) {
-        alert("Falha de rede: " + e.message);
-      }
-    }
-
-    function dataUrlParaBlob(dataUrl) {
-      const p = dataUrl.split(",");
-      const mime = p[0].match(/:(.*?);/)[1];
-      const bin = atob(p[1]);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return new Blob([arr], { type: mime });
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chatId, text: "✅ Conectado ao Cofre Pessoal!" }) });
+      const json = await res.json();
+      if (json.ok) { salvarConfigTelegram(); alert("Mensagem de teste enviada!"); } else alert("Erro: " + json.description);
     }
 
     async function enviarParaTelegram(nota) {
       const cfg = getTgConfig();
       if (!cfg.token || !cfg.chatId) return false;
-      const itens = (nota.anexos || []).map(a => {
-        const link = a.origem === "link" && a.url ? `\n🔗 ${a.url}` : ` [${a.nome}]`;
-        return `• ${a.legenda || a.nome}${link}`;
-      }).join("\n");
-
+      const itens = (nota.anexos || []).map(a => `• ${a.legenda || a.nome}${a.origem === "link" && a.url ? `\n🔗 ${a.url}` : ""}`).join("\n");
       let msg = `📒 *${nota.pasta}*\n📌 *${nota.titulo}*\n🕒 ${nota.atualizado}`;
       if (nota.conteudo) msg += `\n\n${nota.conteudo}`;
       if (itens) msg += `\n\n🗂️ *Registros:*\n${itens}`;
-
-      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: cfg.chatId, text: msg.slice(0, 4090), parse_mode: "Markdown", disable_web_page_preview: true })
-      });
+      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: cfg.chatId, text: msg.slice(0, 4090), parse_mode: "Markdown", disable_web_page_preview: true }) });
       const json = await res.json();
       if (!json.ok) throw new Error(json.description);
-
-      for (const att of (nota.anexos || []).filter(a => a.origem === "local" && a.url)) {
-        const fd = new FormData();
-        fd.append("chat_id", cfg.chatId);
-        fd.append("document", dataUrlParaBlob(att.url), att.nome);
-        fd.append("caption", (att.legenda || nota.titulo).slice(0, 1020));
-        await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, { method: "POST", body: fd });
-      }
       return true;
     }
 
-    async function reenviarNotaTelegram(id) {
-      const nota = todasNotas.find(n => n.id === id);
-      if (!nota) return;
-      const cfg = getTgConfig();
-      if (!cfg.token || !cfg.chatId) return abrirConfigTelegram();
-      try {
-        await enviarParaTelegram(nota);
-        alert("Enviado para o Telegram!");
-      } catch (e) {
-        alert("Erro ao enviar: " + e.message);
-      }
-    }
+    async function reenviarNotaTelegram(id) { const nota = todasNotas.find(n => n.id === id); if (nota) { await enviarParaTelegram(nota); alert("Enviado para o Telegram!"); } }
 
     async function puxarMensagensDoBot() {
       const cfg = getTgConfig();
       if (!cfg.token) return abrirConfigTelegram();
-      const btn = document.getElementById("btnPullBot");
-      btn.innerText = "⏳ Lendo...";
-      btn.disabled = true;
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${cfg.token}/getUpdates`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.description);
-
-        let qtd = 0;
-        for (const upd of (json.result || [])) {
-          const msg = upd.message || upd.channel_post;
-          if (!msg) continue;
-          const texto = (msg.text || msg.caption || "").trim();
-          const urls = texto.match(/https?:\/\/[^\s)]+/gi) || [];
-          const data = msg.date ? new Date(msg.date * 1000).toLocaleDateString("pt-BR") : formatarDataCurta();
-          urls.forEach(url => {
-            if (!anexosPendentes.some(a => a.url === url)) {
-              const partes = url.split("?")[0].split("/");
-              anexosPendentes.push({
-                origem: "link",
-                tipo: detectarTipo(url),
-                nome: decodeURIComponent(partes[partes.length - 1] || "Link_Bot"),
-                legenda: texto.replace(/https?:\/\/[^\s)]+/gi, "").trim() || "Link do Bot",
-                dataItem: data,
-                url,
-                thumbDataUrl: ""
-              });
-              qtd++;
-            }
-          });
-        }
-        renderPendentes();
-        alert(qtd > 0 ? `${qtd} link(s) puxado(s) do bot.` : "Nenhum link novo encontrado no bot.");
-      } catch (e) {
-        alert("Erro ao ler bot: " + e.message);
-      } finally {
-        btn.innerText = "🔄 Ler Bot";
-        btn.disabled = false;
+      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/getUpdates`);
+      const json = await res.json();
+      if (!json.ok) return alert("Erro: " + json.description);
+      let qtd = 0;
+      for (const upd of (json.result || [])) {
+        const msg = upd.message || upd.channel_post;
+        if (!msg) continue;
+        const texto = (msg.text || msg.caption || "").trim();
+        (texto.match(/https?:\/\/[^\s)]+/gi) || []).forEach(url => {
+          if (!anexosPendentes.some(a => a.url === url)) {
+            anexosPendentes.push({ origem: "link", tipo: detectarTipo(url), nome: "Link_Bot", legenda: texto.replace(/https?:\/\/[^\s)]+/gi, "").trim() || "Link do Bot", dataItem: formatarDataCurta(), url, thumbDataUrl: "" });
+            qtd++;
+          }
+        });
       }
+      renderPendentes();
+      alert(qtd > 0 ? `${qtd} link(s) puxado(s).` : "Nenhum link novo.");
     }
 
     async function enviarBackupJsonParaTelegram() {
       const cfg = getTgConfig();
       if (!cfg.token || !cfg.chatId) return abrirConfigTelegram();
-      const btn = document.getElementById("btnBackupTg");
-      btn.innerText = "⏳...";
-      btn.disabled = true;
-      try {
-        const dataStr = new Date().toISOString().slice(0, 10);
-        const fd = new FormData();
-        fd.append("chat_id", cfg.chatId);
-        fd.append("document", new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" }), `cofre_backup_${dataStr}.json`);
-        fd.append("caption", `🗄️ Backup JSON (${todasNotas.length} nota(s)) — ${dataStr}`);
-        const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, { method: "POST", body: fd });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.description);
-        alert("Backup .json enviado para o Telegram!");
-      } catch (e) {
-        alert("Erro: " + e.message);
-      } finally {
-        btn.innerText = "📤 Backup TG";
-        btn.disabled = false;
-      }
+      const fd = new FormData();
+      fd.append("chat_id", cfg.chatId);
+      fd.append("document", new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" }), `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendDocument`, { method: "POST", body: fd });
+      const json = await res.json();
+      alert(json.ok ? "Backup enviado!" : "Erro: " + json.description);
     }
 
     function exportarBackup() {
-      const blob = new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" }));
       a.download = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     function importarBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const dados = JSON.parse(e.target.result);
-          if (Array.isArray(dados)) {
-            todasNotas = dados;
-            persistirNoNavegador();
-            renderizarTudo();
-            alert("Backup restaurado!");
-          }
-        } catch (err) {
-          alert("Arquivo inválido.");
-        }
+      reader.onload = async e => {
+        const dados = JSON.parse(e.target.result);
+        if (Array.isArray(dados)) { todasNotas = dados; persistirNoNavegador(); renderizarTudo(); await sincronizarComPlanilha(true); }
       };
       reader.readAsText(file);
       event.target.value = "";
