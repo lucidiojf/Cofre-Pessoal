@@ -902,13 +902,30 @@
       alert(json.ok ? "Backup enviado!" : "Erro: " + json.description);
     }
 
-    function exportarBackup() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(todasNotas, null, 2)], { type: "application/json" }));
-      a.download = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-    }
+   function exportarBackup() {
+  const jsonStr = JSON.stringify(todasNotas || [], null, 2);
+  const blob = new Blob([jsonStr], { type: "application/octet-stream" });
+  const nome = `cofre_backup_${new Date().toISOString().slice(0, 10)}.json`;
 
+  if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+    window.navigator.msSaveOrOpenBlob(blob, nome);
+    return;
+  }
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nome;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1500);
+}
     function importarBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
