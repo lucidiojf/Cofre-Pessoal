@@ -490,21 +490,53 @@
       }
     }
 
-    async function sincronizarComPlanilha(mostrarAviso = false) {
-      const sess = lerSessao();
-      if (!sess || !API_URL || API_URL.includes("COLE_AQUI")) return;
-      try {
-        const resp = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "sync", uid: sess.uid, token: sess.token, items: todasNotas })
-        });
-        const data = await resp.json();
-        if (data.ok && mostrarAviso) alert(`Planilha sincronizada (${data.total} registro(s)).`);
-      } catch (e) {
-        if (mostrarAviso) alert("Erro ao sincronizar planilha.");
-      }
+    async function sincronizarComPlanilha(silencioso = false) {
+  const lista = Array.isArray(todasNotas) ? todasNotas : [];
+  if (lista.length === 0 && !silencioso) {
+    const ok = confirm("Não há registos carregados. Deseja mesmo limpar a aba Arquivos?");
+    if (!ok) return;
+  }
+
+  const sess = lerSessaoCofre_();
+  if (!sess || !sess.uid || !sess.token) {
+    if (!silencioso) alert("Sessão em falta. Entre novamente no Cofre.");
+    return;
+  }
+
+  try {
+    const resp = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "sync",
+        uid: sess.uid,
+        token: sess.token,
+        items: lista
+      })
+    });
+
+    const texto = await resp.text();
+    let data = null;
+    try {
+      data = JSON.parse(texto);
+    } catch (e) {
+      throw new Error("Resposta inválida do GAS: " + texto.slice(0, 120));
     }
+
+    if (!resp.ok || !data || !data.ok) {
+      throw new Error((data && data.error) || ("HTTP " + resp.status));
+    }
+
+    if (!silencioso) {
+      alert(`Sincronizado: ${data.total ?? lista.length} registo(s) em ${data.sheet || "Arquivos"}.`);
+    }
+  } catch (err) {
+    console.error("Erro Sync Planilha:", err);
+    if (!silencioso) {
+      alert("Falha no Sync Planilha: " + (err && err.message ? err.message : err));
+    }
+  }
+}
 
     async function carregarDaPlanilha() {
       const sess = lerSessao();
